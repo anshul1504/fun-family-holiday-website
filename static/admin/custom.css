@@ -1,0 +1,18 @@
+/* Fun Family Holidays admin branding */
+:root{--ffh:#006e93;--ffh-orange:#f39629}
+.brand-link{background:#fff!important;border-bottom:1px solid #e5eef1!important}
+.brand-link .brand-text{color:#102f3c!important;font-weight:800;letter-spacing:-.3px}
+.brand-image{background:#fff;padding:2px}
+.sidebar-dark-teal{background:linear-gradient(180deg,#0b3a4d,#06222f)!important}
+.sidebar-dark-teal .nav-sidebar>.nav-item>.nav-link.active{background:var(--ffh-orange)!important;color:#1c1c1c!important;box-shadow:none}
+.card-primary.card-outline{border-top-color:var(--ffh)}
+.btn-primary{background:var(--ffh);border-color:var(--ffh)}.btn-primary:hover{background:#005a79;border-color:#005a79}
+.btn-success{background:var(--ffh-orange);border-color:var(--ffh-orange);color:#1c1c1c}
+.login-page{background:linear-gradient(135deg,#eaf6fa,#fff4d9)!important}
+.login-box .card{border-radius:20px;box-shadow:0 20px 50px rgba(13,58,80,.15);border:0}
+.login-logo img{max-height:90px}
+.content-wrapper{background:#f4f8fa}
+.small-box,.card{border-radius:14px}
+.table thead th{background:#f1f8fb;color:#102f3c;border-bottom:2px solid #d9eaf0}
+.badge-contacted{background:#25d366;color:#fff}
+#changelist-search .form-control{border-radius:30px}
