@@ -23,9 +23,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-2)d_8b!l4o+-!%=i0s*qjcoz!i175m5ow4lzh5+@r_9j9p&^3l"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+import os
+PRODUCTION = os.environ.get('FFH_ENV') == 'production'
+DEBUG = not PRODUCTION
 
-ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -138,3 +139,15 @@ GOOGLE_PROFILE_URL = 'https://share.google/DJFt555OHqM4Tn9ZU'
 BUSINESS_ADDRESS = 'Malhar Mega Mall, No. 12, Vijay Nagar, Scheme 54 PU4, Indore, Madhya Pradesh 452010, India'
 GOOGLE_RATING = '4.9'
 GOOGLE_REVIEW_COUNT = 50
+
+if PRODUCTION:
+    _key = Path.home() / 'ffh_secret.txt'
+    if _key.exists():
+        SECRET_KEY = _key.read_text().strip()
+    ALLOWED_HOSTS += ['funfamilyholidays.in', 'www.funfamilyholidays.in', '23.88.6.92']
+    CSRF_TRUSTED_ORIGINS = ['https://funfamilyholidays.in', 'https://www.funfamilyholidays.in', 'http://funfamilyholidays.in', 'http://www.funfamilyholidays.in']
+    STATIC_ROOT = BASE_DIR / 'staticfiles'
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = False
+    DATABASES['default']['NAME'] = Path.home() / 'ffh_db.sqlite3'
