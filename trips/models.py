@@ -49,6 +49,10 @@ class Enquiry(models.Model):
     checkout = models.DateField(null=True,blank=True)
     contacted = models.BooleanField(default=False)
 
+    class Meta:
+        verbose_name_plural = 'Enquiries'
+        ordering = ['-created']
+
     def __str__(self):
         return self.name
 

@@ -212,3 +212,5 @@ JAZZMIN_UI_TWEAKS = {
     'sidebar_nav_flat_style': False, 'theme': 'flatly', 'dark_mode_theme': None,
     'button_classes': {'primary': 'btn-primary', 'secondary': 'btn-secondary', 'info': 'btn-info', 'warning': 'btn-warning', 'danger': 'btn-danger', 'success': 'btn-success'},
 }
+
+LOGIN_REDIRECT_URL = '/admin/'
