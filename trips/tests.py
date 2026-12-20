@@ -53,7 +53,8 @@ class WebsiteTests(TestCase):
         self.assertEqual(Enquiry.objects.get().hotel,'Custom Hotel')
 
     def test_hotel_pages(self):
-        from .views import STAYS
+        from .views import get_stays
+        STAYS = get_stays()
         from django.contrib.staticfiles import finders
         self.assertEqual(len(STAYS),18)
         for stay in STAYS:

@@ -19,6 +19,6 @@
 </div>
 <aside class="post-side"><div class="toc"><strong>In this guide</strong><a href="#best-time">Best time to visit</a><a href="#reach">How to reach</a><a href="#itinerary">Itinerary</a><a href="#stay">Where to stay</a><a href="#food">What to eat</a><a href="#tips">Tips</a><a href="#faq">FAQs</a></div></aside>
 </div>
-<section class="wrap block"><div class="heading"><h2>More travel guides</h2><a class="more" href="/blog/">All guides ↗</a></div><div class="blog-grid">{% for p in related %}<article class="blog-card"><a class="bimg" href="/blog/{{ p.slug }}/"><img loading="lazy" src="/static/{{ p.image }}" alt="{{ p.place }}"><span>{{ p.country }}</span></a><div><h3><a href="/blog/{{ p.slug }}/">{{ p.place }} Travel Guide</a></h3><a class="more" href="/blog/{{ p.slug }}/">Read the guide <i class="bi bi-arrow-right"></i></a></div></article>{% endfor %}</div></section>
+<section class="wrap block"><div class="heading"><h2>More travel guides</h2><a class="more" href="/blog/">All guides ↗</a></div><div class="blog-grid">{% for p in related %}<article class="blog-card"><a class="bimg" href="/blog/{{ p.slug }}/"><img loading="lazy" src="/static/{{ p.image }}" alt="{{ p.place }}"><span>{{ p.country }}</span></a><div><h3><a href="/blog/{{ p.slug }}/">{% if p.custom %}{{ p.title }}{% else %}{{ p.place }} Travel Guide{% endif %}</a></h3><a class="more" href="/blog/{{ p.slug }}/">Read the guide <i class="bi bi-arrow-right"></i></a></div></article>{% endfor %}</div></section>
 </article>
 {% endblock %}

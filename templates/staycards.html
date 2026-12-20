@@ -1,6 +1,6 @@
 <div class="properties">
 {% for h in stays %}<article data-place="{{ h.brand }} {{ h.name }} {{ h.city }}">
-<a href="/hotels/{{ h.slug }}/"><img loading="lazy" alt="{{ h.name }}" src="/static/hotels/{{ h.photos.0.file }}.webp">
+<a href="/hotels/{{ h.slug }}/"><img loading="lazy" alt="{{ h.name }}" src="{{ h.photos.0.url }}">
 <small><i class="bi bi-geo-alt"></i> {{ h.city }} · {{ h.brand }}</small><h3>{{ h.name }}</h3></a>
 <div><a href="/hotels/{{ h.slug }}/">View details ↗</a><a href="/hotels/{{ h.slug }}/#request">Enquire now</a></div>
 </article>{% endfor %}</div>

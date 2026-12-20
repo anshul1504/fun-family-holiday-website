@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, render, redirect
 from django.utils.timezone import localdate
-from .models import Tour, Enquiry, PLACES
+from .models import Tour, Enquiry, PLACES, FAQ, HeroSlide
 from . import mailer
 
 class RequestForm(forms.ModelForm):
@@ -69,10 +69,6 @@ class HomeRequestForm(RequestForm):
             enquiry.save()
         return enquiry
 
-HOTELS = ('Taj Hotels','ITC Hotels','Hyatt Hotels','Marriott','Radisson','Novotel','Hilton',
-          'Sarovar Portico','Ramada','Lemon Tree','Pride Hotels','Country Inn','Zana Resort',
-          'Summit','Yashshree','juSTa','Club Mahindra Resorts','Sterling Hotels & Resorts')
-
 class HotelForm(RequestForm):
     hotel=forms.CharField(max_length=160,label='Hotel name',widget=forms.TextInput(attrs={'list':'hotel-list','placeholder':'Choose or type any hotel'}))
     departure=forms.DateField(label='Check-in',widget=forms.DateInput(attrs={'type':'date'}))
@@ -89,14 +85,21 @@ class HotelForm(RequestForm):
             self.add_error('checkout','Check-out must be after check-in.')
         return data
 
-STAYS = json.loads(Path(__file__).with_name('stays.json').read_text())
-for item,brand in zip(STAYS,HOTELS,strict=True):
-    item['brand']=brand
+def get_stays():
+    from .models import Hotel
+    out = []
+    for h in Hotel.objects.filter(active=True).prefetch_related('photo_set'):
+        photos = [dict(file=p.static_file, url=p.url, source=p.source) for p in h.photo_set.all() if p.url]
+        out.append(dict(slug=h.slug, name=h.name, brand=h.brand, city=h.city, area=h.area, near=h.near, tip=h.tip,
+                        website=h.website, featured=h.featured, photos=photos))
+    return out
 
 def gallery(request):
-    return render(request,'gallery.html',dict(info='Gallery',stays=STAYS,tours=Tour.objects.all()))
+    from .models import GalleryPhoto
+    return render(request,'gallery.html',dict(info='Gallery',stays=get_stays(),tours=Tour.live.all(),extra=GalleryPhoto.objects.all()))
 
 def hotels(request,slug=None):
+    STAYS=get_stays()
     stay=next((x for x in STAYS if x['slug']==slug),None)
     if slug and not stay:
         raise Http404
@@ -108,7 +111,7 @@ def hotels(request,slug=None):
         messages.success(request,f'Your enquiry for {enquiry.hotel} has been saved. Room availability and rates are pending confirmation.')
         return redirect(request.path+'#request')
     similar=sorted([x for x in STAYS if stay and x is not stay],key=lambda x:x['city']!=stay['city'])[:3] if stay else []
-    return render(request,'hotels.html',dict(similar=similar,hotels=HOTELS,stays=STAYS,stay=stay,form=form,info=stay['name'] if stay else 'Hotels & resorts'))
+    return render(request,'hotels.html',dict(similar=similar,hotels=sorted({x['brand'] for x in STAYS}),stays=STAYS,stay=stay,form=form,info=stay['name'] if stay else 'Hotels & resorts'))
 
 STYLES = {
     'beach': ('Beach escapes','water','serene-bali kandooma-maldives goa-beach-break andaman-islands krabi-phuket pattaya-bangkok phu-quoc-island mauritius-beach-escape vietnam-coast philippines-island-hopping puri-by-the-sea scenic-sri-lanka'),
@@ -126,7 +129,7 @@ def catalog(request,home=False):
             mailer.notify(enquiry_form.save(),'Quick trip enquiry')
             messages.success(request,'Thank you! Your enquiry is saved for our team to review. No booking has been made.')
             return redirect('/#enquire')
-    tours=Tour.objects.all()
+    tours=Tour.live.all()
     style=request.GET.get('style','')
     if style in STYLES:
         tours=tours.filter(slug__in=STYLES[style][2].split())
@@ -168,10 +171,10 @@ def catalog(request,home=False):
     ]
     featured=['andaman-islands','royal-rajasthan','shimla-manali','japan-by-rail','krabi-phuket','singapore-skyline','vietnam-coast','pattaya-bangkok']
     popular=[by_slug[x] for x in picks if x in by_slug]
-    return render(request,'catalog.html',dict(tours=[by_slug[x] for x in featured if x in by_slug] if home else tours,home=home,q=q,category=category,duration=duration,popular=popular,styles=STYLES,style=style,stays=[STAYS[i] for i in (0,16,8,12)],hotels=HOTELS,enquiry_form=enquiry_form,places=PLACES.values()))
+    return render(request,'catalog.html',dict(tours=[by_slug[x] for x in featured if x in by_slug] if home else tours,home=home,q=q,category=category,duration=duration,popular=popular,styles=STYLES,style=style,stays=[x for x in get_stays() if x['featured']][:4],hotels=[],faqs=FAQ.objects.filter(active=True,show_on_home=True),slides=HeroSlide.objects.filter(active=True),enquiry_form=enquiry_form,places=PLACES.values()))
 
 def plan(request,slug=None):
-    tour=get_object_or_404(Tour,slug=slug) if slug else None
+    tour=get_object_or_404(Tour.live,slug=slug) if slug else None
     form=RequestForm(request.POST if request.method=='POST' else None)
     if request.method=='POST' and form.is_valid():
         enquiry=form.save(commit=False)
@@ -197,16 +200,16 @@ def plan(request,slug=None):
     return render(request,'plan.html',dict(tour=tour,form=form,stops=stops,facts=facts,itinerary=itinerary))
 
 def info(request, title):
-    return render(request, 'info.html', {'meta_title':('About Fun Family Holidays | 11+ Years Planning Family Trips' if title=='About us' else None),'info':title,'stays':STAYS, 'tours':Tour.objects.all()})
+    return render(request, 'info.html', {'faqs':FAQ.objects.filter(active=True,show_on_faq_page=True),'stays':get_stays(),'meta_title':('About Fun Family Holidays | 11+ Years Planning Family Trips' if title=='About us' else None),'info':title,'tours':Tour.live.all()})
 
 
 def search_options(request):
     from django.http import JsonResponse
     options = []
-    for t in Tour.objects.all():
+    for t in Tour.live.all():
         options.append(dict(name=t.name, key=f"{t.name} {t.destination['place']} {t.route}".lower(), url=f'/tours/{t.slug}/', image='/static/'+t.destination['photo'], note=t.category+' holiday'))
-    for h in STAYS:
-        options.append(dict(name=h['name'], key=f"{h['brand']} {h['name']} {h['city']}".lower(), url=f"/hotels/{h['slug']}/", image='/static/hotels/'+h['photos'][0]['file']+'.webp', note=h['city']+' hotel'))
+    for h in get_stays():
+        options.append(dict(name=h['name'], key=f"{h['brand']} {h['name']} {h['city']}".lower(), url=f"/hotels/{h['slug']}/", image=h['photos'][0]['url'] if h['photos'] else '', note=h['city']+' hotel'))
     return JsonResponse(options,safe=False)
 
 
@@ -233,7 +236,9 @@ def blog_post(request, slug):
     if not post:
         raise Http404
     related = [x for x in blogmod.posts() if x['slug'] != slug and x['domestic'] == post['domestic']][:3]
-    return render(request, 'blog_post.html', dict(info=post['place'], post=post, related=related, meta_title=post['title'] + ' | Fun Family Holidays', meta_desc=post['desc'], meta_image=post['image'], canonical=f"/blog/{slug}/"))
+    if post.get('custom'):
+        related = [x for x in blogmod.posts() if x['slug'] != slug][:3]
+    return render(request, 'blog_custom.html' if post.get('custom') else 'blog_post.html', dict(info=post['place'], post=post, related=related, meta_title=post['title'] + ' | Fun Family Holidays', meta_desc=post['desc'], meta_image=post['image'], canonical=f"/blog/{slug}/"))
 
 class ContactForm(RequestForm):
     subject = forms.ChoiceField(label='I am looking for', choices=[('Holiday package','Holiday package'),('Hotel booking','Hotel booking'),('Existing booking','Help with an existing booking'),('Other','Something else')])
@@ -262,7 +267,7 @@ def robots(request):
 def sitemap(request):
     base = dj_settings.SITE_URL
     paths = ['/', '/tours/', '/hotels/', '/gallery/', '/blog/', '/about/', '/contact/', '/faq/', '/payment-policy/', '/plan/']
-    paths += [f'/tours/{t.slug}/' for t in Tour.objects.all()] + [f"/hotels/{h['slug']}/" for h in STAYS] + [f"/blog/{p['slug']}/" for p in blogmod.posts()]
+    paths += [f'/tours/{t.slug}/' for t in Tour.live.all()] + [f"/hotels/{h['slug']}/" for h in get_stays()] + [f"/blog/{p['slug']}/" for p in blogmod.posts()]
     xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{base}{p}</loc></url>' for p in paths) + '</urlset>'
     return HttpResponse(xml, content_type='application/xml')
 

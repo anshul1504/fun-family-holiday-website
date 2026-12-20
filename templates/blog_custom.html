@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<article class="post">
+<div class="post-hero" style="--bg:url('/static/{{ post.image }}')"><div class="wrap"><nav class="trail" aria-label="Breadcrumb"><a href="/blog/">Blog</a> / <span>{{ post.title }}</span></nav>{% if post.country %}<div class="eyebrow">{{ post.country|upper }}</div>{% endif %}<h1>{{ post.title }}</h1><p>{{ post.excerpt }}</p></div></div>
+<div class="wrap post-body"><div class="post-main">{{ post.body|safe }}
+<div class="post-cta"><div><h3>Plan your own holiday</h3><p>Tell us where you would like to go and we will prepare a personalised quote.</p></div><div class="btns"><a class="action" href="/plan/">Request a quote <i class="bi bi-arrow-up-right"></i></a><a class="wa-cta" href="{{ wa_url }}?text=Hi%21%20I%20read%20your%20blog%20and%20want%20a%20quote." target="_blank" rel="noopener noreferrer">WhatsApp us</a></div></div></div>
+<aside class="post-side"><div class="toc"><strong>More from our blog</strong><a href="/blog/">All travel guides</a>{% for p in related %}<a href="/blog/{{ p.slug }}/">{% if p.custom %}{{ p.title }}{% else %}{{ p.place }} Travel Guide{% endif %}</a>{% endfor %}</div></aside></div>
+</article>
+{% endblock %}

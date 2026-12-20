@@ -179,7 +179,7 @@ JAZZMIN_SETTINGS = {
     'site_icon': 'brand-light.png',
     'welcome_sign': 'Welcome back! Manage enquiries, packages and feedback.',
     'copyright': 'Fun Family Holidays',
-    'search_model': ['trips.Enquiry', 'trips.Tour'],
+    'search_model': ['trips.Enquiry', 'trips.Tour', 'trips.Hotel'],
     'user_avatar': None,
     'topmenu_links': [
         {'name': 'Dashboard', 'url': 'admin:index', 'permissions': ['auth.view_user']},
@@ -190,10 +190,10 @@ JAZZMIN_SETTINGS = {
     'usermenu_links': [{'name': 'Open website', 'url': '/', 'new_window': True, 'icon': 'fas fa-globe'}],
     'show_sidebar': True,
     'navigation_expanded': True,
-    'order_with_respect_to': ['trips.Enquiry', 'trips.Testimonial', 'trips.Tour', 'auth'],
+    'order_with_respect_to': ['trips.Enquiry', 'trips.Testimonial', 'trips.Tour', 'trips.Hotel', 'trips.HeroSlide', 'trips.BlogPost', 'trips.GalleryPhoto', 'trips.FAQ', 'trips.SiteSetting', 'auth'],
     'icons': {
         'auth': 'fas fa-users-cog', 'auth.user': 'fas fa-user', 'auth.Group': 'fas fa-users',
-        'trips.Enquiry': 'fas fa-envelope-open-text', 'trips.Tour': 'fas fa-umbrella-beach', 'trips.Testimonial': 'fas fa-star',
+        'trips.Enquiry': 'fas fa-envelope-open-text', 'trips.Hotel': 'fas fa-hotel', 'trips.FAQ': 'fas fa-question-circle', 'trips.HeroSlide': 'fas fa-images', 'trips.BlogPost': 'fas fa-newspaper', 'trips.GalleryPhoto': 'fas fa-camera', 'trips.SiteSetting': 'fas fa-cogs', 'trips.Tour': 'fas fa-umbrella-beach', 'trips.Testimonial': 'fas fa-star',
     },
     'default_icon_parents': 'fas fa-chevron-circle-right',
     'default_icon_children': 'fas fa-circle',
@@ -214,3 +214,10 @@ JAZZMIN_UI_TWEAKS = {
 }
 
 LOGIN_REDIRECT_URL = '/admin/'
+
+# ---- uploads (served at /static/uploads/ so existing templates work unchanged) ----
+MEDIA_URL = '/static/uploads/'
+MEDIA_ROOT = BASE_DIR / 'static' / 'uploads'
+if PRODUCTION:
+    MEDIA_ROOT = Path.home() / 'ffh_media'
+DATA_UPLOAD_MAX_MEMORY_SIZE = 20 * 1024 * 1024

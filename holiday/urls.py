@@ -1,8 +1,12 @@
 from django.contrib import admin
 from django.urls import path
+from django.conf import settings
+from django.urls import re_path
+from django.views.static import serve
 from trips import views
 
 urlpatterns = [
+    re_path(r'^static/uploads/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
     path('search-options/',views.search_options),
     path('blog/',views.blog_list),
     path('blog/<slug:slug>/',views.blog_post),

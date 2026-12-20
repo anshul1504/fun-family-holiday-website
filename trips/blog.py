@@ -1,15 +1,18 @@
 from django.conf import settings
-from .models import Tour, PLACES
+from .models import Tour, PLACES, BlogPost, upload_url
 from .guides import G
 
 def _days(n): return f'{n+1} days and {n} nights'
 
 def posts():
     out = []
-    for t in Tour.objects.all():
+    for t in Tour.live.all():
         g = G.get(t.slug); d = PLACES.get(t.slug)
         if g and d:
             out.append(build(t, g, d))
+    for b in BlogPost.objects.filter(published=True):
+        out.insert(0, dict(slug=b.slug, custom=True, title=b.title, place=b.title, country=b.country, image=upload_url(b.image), desc=b.meta_description or b.excerpt[:160],
+                           excerpt=b.excerpt, body=b.body, domestic=None, created=b.created))
     return out
 
 def build(t, g, d):

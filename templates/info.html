@@ -7,14 +7,7 @@
 <section class="wrap questions">{% include 'payment.html' %}</section>
 {% elif info == 'Travel FAQs' %}
 <section class="wrap questions">
-<details open><summary>How do I request a price?</summary><p>Open a package and send the enquiry form. Include your departure city, travel dates, number of adults and ages of children. Prices depend on room occupancy and availability.</p></details>
-<details><summary>Can I change the itinerary?</summary><p>Share the stops you want to keep and any changes in the travel plans field. Group departures and some scheduled activities may have fixed dates.</p></details>
-<details><summary>Are flights, sightseeing and meals included?</summary><p>Inclusions vary by package. The day plan is a guide. Check your written quote for flight sectors, baggage, meals, activities, entrance fees and transfers.</p></details>
-<details><summary>How can I plan for children or older travellers?</summary><p>Tell us about preferred travel times, room arrangements, mobility requirements and rest days. Ask about age and height limits for specific activities before booking.</p></details>
-<details><summary>Does sending a request confirm a booking?</summary><p>No. A request records your preferences. Availability, payment arrangements and cancellation charges must be confirmed separately.</p></details>
-<details><summary>When is payment due?</summary>{% include 'payment.html' %}</details>
-<details><summary>Can I request a hotel outside your list?</summary><p>Yes. Enter any property name on the <a href="/hotels/" class="more">hotel enquiry page</a> with your dates and total guests.</p></details>
-<details><summary>What documents should I send?</summary><p>Only basic trip details are needed for an enquiry. Please leave passport numbers, identity documents and payment information out of the form.</p></details>
+{% for f in faqs %}<details{% if forloop.first %} open{% endif %}><summary>{{ f.question }}</summary><p>{{ f.answer|safe }}</p></details>{% endfor %}
 </section>
 {% else %}<section class="wrap questions"><p>The family beach and mountain scenes were created with AI. Destination photographs are linked to their sources below. The Mauritius resort image comes from the supplied trip material.</p>
 <h2>Hotel photographs</h2>{% for h in stays %}<p>{{ h.name }} {% for p in h.photos %}<a class="more" href="{{ p.source }}">Photo {{ forloop.counter }} ↗</a> {% endfor %}</p>{% endfor %}<h2>Trip photo galleries</h2><p>Activity thumbnails come from the supplied itineraries. Additional destination views are linked to their Wikimedia Commons pages for photographer and licence information.</p>

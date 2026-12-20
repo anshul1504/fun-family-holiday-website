@@ -8,3 +8,4 @@ staticfiles/
 FunfamilyHoliday-data/
 .claude/
 *.log
+static/uploads/

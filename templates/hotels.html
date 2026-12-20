@@ -7,7 +7,7 @@
 {% include 'staycards.html' %}</div>
 {% else %}
 <section class="wrap property-intro stay-hero"><div class="stay-title"><div><span class="badge-brand">{{ stay.brand }}</span><h1>{{ stay.name }}</h1><p class="loc"><i class="bi bi-geo-alt-fill"></i> {{ stay.area }}, {{ stay.city }}, India</p></div><div class="stay-btns"><a class="action" href="#request">Enquire now <i class="bi bi-arrow-right"></i></a></div></div>
-<div class="property-photos {% if stay.photos|length == 2 %}duo{% endif %}">{% for p in stay.photos %}<button data-picture="{{ stay.name }} · {{ stay.city }}"><img src="/static/hotels/{{ p.file }}.webp" alt="{{ stay.name }} photo {{ forloop.counter }}"></button>{% endfor %}</div>
+<div class="property-photos {% if stay.photos|length == 2 %}duo{% endif %}">{% for p in stay.photos %}<button data-picture="{{ stay.name }} · {{ stay.city }}"><img src="{{ p.url }}" alt="{{ stay.name }} photo {{ forloop.counter }}"></button>{% endfor %}</div>
 <div class="quick-facts stay-facts"><div><i class="bi bi-geo-alt"></i><small>City</small><strong>{{ stay.city }}</strong></div><div><i class="bi bi-signpost-2"></i><small>Area</small><strong>{{ stay.area }}</strong></div><div><i class="bi bi-building"></i><small>Brand</small><strong>{{ stay.brand }}</strong></div><div><i class="bi bi-shield-check"></i><small>Rates</small><strong>On request</strong></div></div></section>
 {% include 'viewer.html' %}
 {% endif %}
@@ -23,7 +23,7 @@
 <h3 class="sub">What to confirm before you book</h3>
 <ul class="tick"><li>Room category and bed type for your group</li><li>Breakfast and meal plan options</li><li>Extra beds, child policy and connecting rooms</li><li>Cancellation and date-change terms for your dates</li></ul>
 <div class="stay-links"><a class="more" href="{{ stay.website }}" target="_blank" rel="noopener">Visit hotel website ↗</a><a class="more" href="/hotels/">Browse all hotels ↗</a></div>
-{% if similar %}<h3 class="sub">Similar stays you may like</h3><div class="similar">{% for h in similar %}<a href="/hotels/{{ h.slug }}/"><img loading="lazy" src="/static/hotels/{{ h.photos.0.file }}.webp" alt="{{ h.name }}"><span><small>{{ h.city }}</small>{{ h.name }}</span></a>{% endfor %}</div>{% endif %}
+{% if similar %}<h3 class="sub">Similar stays you may like</h3><div class="similar">{% for h in similar %}<a href="/hotels/{{ h.slug }}/"><img loading="lazy" src="{{ h.photos.0.url }}" alt="{{ h.name }}"><span><small>{{ h.city }}</small>{{ h.name }}</span></a>{% endfor %}</div>{% endif %}
 {% else %}<h2>Have another hotel in mind?</h2><p>Enter any hotel or resort, even if it isn’t listed here. Add the city to help us identify the right property.</p>{% endif %}
 {% if not stay %}<h3>What to confirm</h3><p>Request room categories, breakfast options, extra beds and cancellation terms for your dates. Rates and availability depend on the property and occupancy.</p>
 <a href="/hotels/" class="more">Browse all hotels ↗</a>

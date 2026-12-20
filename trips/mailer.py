@@ -3,6 +3,7 @@ import logging
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
+from . import conf
 
 log = logging.getLogger(__name__)
 
@@ -31,19 +32,20 @@ def _lines(enquiry):
 
 def notify(enquiry, source, team='sales'):
     """Email the team about a new enquiry and send the customer a confirmation."""
-    ctx = dict(enquiry=enquiry, source=source, rows=_lines(enquiry), site_url=settings.SITE_URL, phone=settings.CONTACT_PHONE,
-               emails=settings.CONTACT_EMAILS, address=settings.BUSINESS_ADDRESS,
-               wa_url='https://wa.me/' + ''.join(c for c in settings.WHATSAPP_NUMBER if c.isdigit()))
-    team_to = [settings.CONTACT_EMAILS[team]]
+    c = conf.site()
+    ctx = dict(enquiry=enquiry, source=source, rows=_lines(enquiry), site_url=c['site_url'], phone=c['phone'],
+               emails=c['emails'], address=c['address'], wa_url='https://wa.me/' + c['whatsapp'])
+    team_to = [c['emails'][team]]
     if team != 'info':
-        team_to.append(settings.CONTACT_EMAILS['info'])
+        team_to.append(c['emails']['info'])
     _send(f'New enquiry · {source} · {enquiry.name}', render_to_string('emails/team.txt', ctx), render_to_string('emails/team.html', ctx),
           team_to, reply_to=[enquiry.email] if enquiry.email else None)
     if enquiry.email:
         _send('We have received your enquiry · Fun Family Holidays', render_to_string('emails/customer.txt', ctx),
-              render_to_string('emails/customer.html', ctx), [enquiry.email], reply_to=[settings.CONTACT_EMAILS[team]])
+              render_to_string('emails/customer.html', ctx), [enquiry.email], reply_to=[c['emails'][team]])
 
 def notify_feedback(t):
-    body = f'New feedback is waiting for approval in the admin.\n\nName: {t.name}\nTrip: {t.trip}\nRating: {t.rating}/5\n\n{t.text}\n\n{settings.SITE_URL}/admin/trips/testimonial/'
-    html = render_to_string('emails/team.html', dict(enquiry=None, source='Feedback awaiting approval', rows=[('Name', t.name), ('Trip', t.trip), ('Rating', f'{t.rating}/5')], note=t.text, site_url=settings.SITE_URL, admin_link=f'{settings.SITE_URL}/admin/trips/testimonial/'))
-    _send(f'New feedback to approve · {t.name}', body, html, [settings.CONTACT_EMAILS['info']])
+    c = conf.site()
+    body = f'New feedback is waiting for approval in the admin.\n\nName: {t.name}\nTrip: {t.trip}\nRating: {t.rating}/5\n\n{t.text}\n\n{c['site_url']}/admin/trips/testimonial/'
+    html = render_to_string('emails/team.html', dict(enquiry=None, source='Feedback awaiting approval', rows=[('Name', t.name), ('Trip', t.trip), ('Rating', f'{t.rating}/5')], note=t.text, site_url=c['site_url'], emails=c['emails'], phone=c['phone'], address=c['address'], admin_link=f"{c['site_url']}/admin/trips/testimonial/"))
+    _send(f'New feedback to approve · {t.name}', body, html, [c['emails']['info']])
