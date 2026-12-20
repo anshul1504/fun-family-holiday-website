@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if not stay %}
+<div class="wrap block hotelhead"><div class="eyebrow">HOTELS & RESORTS</div><div class="heading"><h1>Find your stay</h1><a class="action" href="#request" data-hotel="">Enquire about another hotel ↗</a></div>
+<input class="lookup" type="search" placeholder="Search by hotel, brand or city" aria-label="Search hotels">
+<p class="matches" aria-live="polite"></p>
+{% include 'staycards.html' %}</div>
+{% else %}
+<section class="wrap property-intro stay-hero"><div class="stay-title"><div><span class="badge-brand">{{ stay.brand }}</span><h1>{{ stay.name }}</h1><p class="loc"><i class="bi bi-geo-alt-fill"></i> {{ stay.area }}, {{ stay.city }}, India</p></div><div class="stay-btns"><a class="action" href="#request">Enquire now <i class="bi bi-arrow-right"></i></a></div></div>
+<div class="property-photos {% if stay.photos|length == 2 %}duo{% endif %}">{% for p in stay.photos %}<button data-picture="{{ stay.name }} · {{ stay.city }}"><img src="/static/hotels/{{ p.file }}.webp" alt="{{ stay.name }} photo {{ forloop.counter }}"></button>{% endfor %}</div>
+<div class="quick-facts stay-facts"><div><i class="bi bi-geo-alt"></i><small>City</small><strong>{{ stay.city }}</strong></div><div><i class="bi bi-signpost-2"></i><small>Area</small><strong>{{ stay.area }}</strong></div><div><i class="bi bi-building"></i><small>Brand</small><strong>{{ stay.brand }}</strong></div><div><i class="bi bi-shield-check"></i><small>Rates</small><strong>On request</strong></div></div></section>
+{% include 'viewer.html' %}
+{% endif %}
+<div class="wrap split stay-info{% if stay %} tripbody stay-page{% endif %}">
+<section>
+{% if stay %}
+<div id="overview"><div class="eyebrow">ABOUT THIS STAY</div><h2>{{ stay.name }}</h2></div>
+<p class="lead">Located in {{ stay.area }}, {{ stay.city }}, {{ stay.name }} is part of the {{ stay.brand }} collection. Tell us your dates and we will check room categories, meal plans and rates for your group.</p>
+<div class="info-cards">
+<article><i class="bi bi-compass"></i><h3>Explore the area</h3><p>{{ stay.near }}. Ask us to fit local sightseeing around your check-in and check-out times.</p></article>
+<article><i class="bi bi-lightbulb"></i><h3>Planning your stay</h3><p>{{ stay.tip }}</p></article>
+</div>
+<h3 class="sub">What to confirm before you book</h3>
+<ul class="tick"><li>Room category and bed type for your group</li><li>Breakfast and meal plan options</li><li>Extra beds, child policy and connecting rooms</li><li>Cancellation and date-change terms for your dates</li></ul>
+<div class="stay-links"><a class="more" href="{{ stay.website }}" target="_blank" rel="noopener">Visit hotel website ↗</a><a class="more" href="/hotels/">Browse all hotels ↗</a></div>
+{% if similar %}<h3 class="sub">Similar stays you may like</h3><div class="similar">{% for h in similar %}<a href="/hotels/{{ h.slug }}/"><img loading="lazy" src="/static/hotels/{{ h.photos.0.file }}.webp" alt="{{ h.name }}"><span><small>{{ h.city }}</small>{{ h.name }}</span></a>{% endfor %}</div>{% endif %}
+{% else %}<h2>Have another hotel in mind?</h2><p>Enter any hotel or resort, even if it isn’t listed here. Add the city to help us identify the right property.</p>{% endif %}
+{% if not stay %}<h3>What to confirm</h3><p>Request room categories, breakfast options, extra beds and cancellation terms for your dates. Rates and availability depend on the property and occupancy.</p>
+<a href="/hotels/" class="more">Browse all hotels ↗</a>
+{% endif %}</section>
+<aside><form id="request" class="panel" method="post" action="#request">{% csrf_token %}
+{% if stay %}<div class="panel-top"><small>Hotel enquiry</small><strong>{{ stay.name }}</strong><span>{{ stay.city }} · Rates on request</span></div>{% endif %}
+<h3>{% if stay %}Check availability{% else %}Hotel enquiry{% endif %}</h3>
+{% for message in messages %}<div role="status" class="alert alert-success">{{ message }}</div>{% endfor %}
+<datalist id="hotel-list">{% for hotel in hotels %}<option value="{{ hotel }}">{% endfor %}</datalist>
+{{ form.as_p }}
+<button class="action">Send enquiry <i class="bi bi-arrow-right"></i></button><small>Submitting an enquiry does not reserve a room.</small>
+<div class="or-line"><span>or</span></div><a class="wa-cta" href="{{ wa_url }}?text={% if stay %}{{ 'Hi! I would like to enquire about '|add:stay.name|add:', '|add:stay.city|add:'.'|urlencode }}{% else %}Hi%21%20I%20need%20a%20hotel%20booking.{% endif %}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor"><use href="#wa"/></svg> Chat on WhatsApp</a></form></aside>
+</div><a class="action mobilequote" href="#request">Enquire now ↗</a>
+{% endblock %}

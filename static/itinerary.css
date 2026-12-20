@@ -1,0 +1,85 @@
+.trip-intro,.tripbody,.journey-nav{color:#153348}
+.trip-intro{margin-top:14px}
+.trip-title,.journey-meta,.journey-nav,.itinerary-title,.day-end,.exp-head{display:flex;align-items:center;gap:18px}
+.trip-title,.itinerary-title{justify-content:space-between}
+.trip-title h1{font-size:clamp(38px,4.3vw,72px);margin:0}
+.printtrip,#toggle-days{font-size:14px;color:var(--sea);font-weight:750;white-space:nowrap}
+.printtrip{padding:10px 16px;border-radius:24px;border:1px solid var(--line)}
+.journey-meta{margin:18px 0 26px;color:#526675;font-size:15px}
+.journey-meta b{background:#fff1cf;color:#674014;padding:8px 14px;border-radius:10px;font-size:14px;white-space:nowrap}
+.journey-meta i,.day-end i,.ride i{margin-right:6px;color:var(--sea)}
+.trip-photos{display:grid;grid-template-columns:1.8fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:clamp(380px,min(39vw,58vh),850px);overflow:hidden}
+.trip-photos button:first-child{grid-row:span 2}
+.trip-photos .extra-shot{display:none}
+.trip-photos span{position:absolute;right:18px;bottom:18px;background:white;padding:10px 16px;border-radius:24px;font-weight:700;font-size:14px}
+.journey-nav{gap:32px;border-bottom:1px solid var(--line);margin-bottom:44px;overflow:auto}
+.journey-nav a{font-size:15px;font-weight:700;white-space:nowrap;padding:23px 0;border-bottom:3px solid transparent}
+.journey-nav a:hover,.journey-nav a:focus{color:var(--sea);border-color:var(--orange)}
+.tripbody{grid-template-columns:minmax(0,1fr) clamp(335px,30vw,520px);gap:4vw}
+.tripbody h2{margin:36px 0 14px;letter-spacing:-.04em}
+#summary h2,.itinerary-title h2{margin:0 0 12px}
+.tripbody p{line-height:1.85}
+.itinerary-title{margin-top:42px}
+.tripbody .sample{font-size:14px}
+.tripbody .day{display:block;border:0;padding:0;margin:14px 0}
+.tripbody .trip-day{border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden}
+.trip-day>summary{display:flex;align-items:center;gap:16px;padding:20px;list-style:none;font-size:18px;line-height:1.4}
+.trip-day>summary::-webkit-details-marker{display:none}
+.trip-day>summary span{font-size:13px;background:#e5f5fa;color:#006889;border-radius:9px;padding:8px 12px;white-space:nowrap}
+.trip-day>summary strong{color:#153348;letter-spacing:-.025em}
+.trip-day>summary i{margin-left:auto;font-size:15px}
+.trip-day[open]>summary{background:#f2f9fc}
+.trip-day[open]>summary span{background:#006e93;color:white}
+.trip-day[open]>summary i{transform:rotate(180deg)}
+.day-content{padding:20px 24px 0}
+.ride{font-size:14px;background:#f6f8f9;padding:12px 16px;border-radius:12px;margin:10px 0}
+.experience{margin:20px 0;padding-top:18px;border-top:1px dashed #ccdbdf}
+.exp-head img{width:124px;height:96px;object-fit:cover;border-radius:12px}
+.tripbody .exp-head small{color:#006e93;font-size:13px;font-weight:750}
+.tripbody .exp-head h3{margin:6px 0;font-size:18px;line-height:1.32}
+.exp-fact{font-size:13px;color:#536775}
+.tripbody .coverage{padding:14px 0 0;border:0}
+.coverage summary{font-size:14px;color:var(--sea)}
+.coverage h4{font-size:15px;font-weight:750;margin:16px 0 8px}
+.experience ul{font-size:14px;line-height:1.65;color:#465b68;padding-left:20px}
+.sights{margin-top:16px;columns:2}
+.sights li{break-inside:avoid}
+.day-end{border-top:1px solid var(--line);flex-wrap:wrap;padding:16px 0;font-size:14px;font-weight:650;gap:10px 22px}
+.tripbody aside{position:sticky;top:105px}
+.tripbody .panel{background:#fff;border:1px solid var(--line);box-shadow:0 14px 42px #11374710}
+.tripbody .panel h3{font-size:26px}
+.tripbody .panel input,.tripbody .panel textarea{padding:9px 12px}
+.tripbody .panel p{margin-bottom:9px}
+.tripbody .panel textarea{height:80px}
+.tripbody .panel button{margin-top:8px}
+.tripbody>section>a{display:inline-block;margin-top:24px}
+@media(max-height:840px){.tripbody aside{position:static}}
+@media(max-width:890px){.tripbody{grid-template-columns:1fr;gap:20px}.tripbody aside{position:static}.journey-meta{flex-wrap:wrap;gap:12px}.trip-photos{height:350px}}
+@media(max-width:650px){
+.trip-intro{margin-top:5px}.trip-title{gap:8px}.trip-title h1{font-size:34px}
+.printtrip{font-size:0;padding:7px 10px}.printtrip i{font-size:17px}
+.journey-meta{font-size:13px;margin:14px 0 18px}.journey-meta b{font-size:12px}
+.trip-photos{height:79vw;grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;gap:4px}
+.trip-photos button:first-child{grid-column:span 2;grid-row:span 1}
+.trip-photos span{padding:6px 10px;font-size:11px;right:8px;bottom:8px}
+.journey-nav{gap:15px;margin-bottom:24px}.journey-nav a{font-size:12px;padding:16px 0}
+.tripbody h2{font-size:26px}.tripbody p{font-size:15px}
+.trip-day>summary{padding:15px 12px;gap:10px;font-size:15px}
+.trip-day>summary span{font-size:11px;padding:6px 8px}
+.day-content{padding:16px 14px 0}.exp-head{gap:12px;align-items:start}
+.exp-head img{width:88px;height:80px}.tripbody .exp-head h3{font-size:16px}
+.sights{columns:1}.tripbody .facts span{padding:7px 10px;font-size:12px}
+}
+@media screen and (min-width:1500px){
+ .tripbody p,.tripbody li{font-size:18px}
+ .tripbody .trip-day>summary{padding:24px;font-size:20px}
+ .tripbody .day-content{padding:24px 30px 0}
+ .tripbody .day-content>p,.tripbody #summary+p{max-width:92ch}
+ .tripbody .panel{padding:34px}
+}
+@media print{
+.mast,.end,.mobilequote,.printtrip,.tripbody aside,.journey-nav,.crumbs,#toggle-days,.trip-photos,.tripbody>section>a{display:none!important}
+.tripbody{display:block}.tripbody .trip-day{overflow:visible}.exp-head,.experience li,.trip-day>summary{break-inside:avoid}
+.trip-intro:before{content:"FunFamily Holidays";font-size:22px;font-weight:bold}
+}
+.tripbody .activity-story{font-size:15px;margin:14px 0 0;line-height:1.7}

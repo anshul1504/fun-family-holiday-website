@@ -1,0 +1,408 @@
+[
+  {
+    "model": "trips.tour",
+    "pk": 1,
+    "fields": {
+      "name": "Dubai Marina & Downtown",
+      "slug": "dubai-marina-downtown",
+      "category": "International",
+      "nights": 4,
+      "route": "4N Dubai",
+      "highlights": "1 Hotel 3 Activities 2 Transfers",
+      "cover": "tours/dubai-marina-downtown.webp",
+      "priority": 2
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 2,
+    "fields": {
+      "name": "Singapore Skyline",
+      "slug": "singapore-skyline",
+      "category": "International",
+      "nights": 4,
+      "route": "4N Singapore",
+      "highlights": "1 Hotel 3 Activities 2 Transfers",
+      "cover": "tours/singapore-skyline.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 3,
+    "fields": {
+      "name": "Ayodhya & Varanasi",
+      "slug": "ayodhya-varanasi",
+      "category": "Domestic",
+      "nights": 4,
+      "route": "2N Ayodhya \u2022 2N Varanasi",
+      "highlights": "2 Hotels 11 Activities 6 Transfers",
+      "cover": "tours/ayodhya-varanasi.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 4,
+    "fields": {
+      "name": "Phu Quoc Island",
+      "slug": "phu-quoc-island",
+      "category": "International",
+      "nights": 4,
+      "route": "4N Phu Quoc",
+      "highlights": "1 Hotel 3 Activities 2 Transfers",
+      "cover": "tours/phu-quoc-island.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 5,
+    "fields": {
+      "name": "Georgia from Tbilisi",
+      "slug": "georgia-from-tbilisi",
+      "category": "International",
+      "nights": 4,
+      "route": "4N Tbilisi",
+      "highlights": "1 Hotel 7 Activities 5 Transfers",
+      "cover": "tours/georgia-from-tbilisi.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 6,
+    "fields": {
+      "name": "Puri by the Sea",
+      "slug": "puri-by-the-sea",
+      "category": "Domestic",
+      "nights": 2,
+      "route": "2N Puri",
+      "highlights": "1 Hotel 2 Activities 3 Transfers",
+      "cover": "tours/puri-by-the-sea.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 7,
+    "fields": {
+      "name": "Serene Bali",
+      "slug": "serene-bali",
+      "category": "International",
+      "nights": 6,
+      "route": "6N Bali",
+      "highlights": "1 Hotel 4 Activities 2 Transfers",
+      "cover": "tours/serene-bali.webp",
+      "priority": 0
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 8,
+    "fields": {
+      "name": "Pattaya & Bangkok",
+      "slug": "pattaya-bangkok",
+      "category": "International",
+      "nights": 4,
+      "route": "2N Pattaya \u2022 2N Bangkok",
+      "highlights": "2 Hotels 3 Activities 2 Transfers",
+      "cover": "tours/pattaya-bangkok.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 9,
+    "fields": {
+      "name": "Winter in Spiti",
+      "slug": "winter-in-spiti",
+      "category": "Domestic",
+      "nights": 8,
+      "route": "1N Narkanda \u2022 1N Sangla \u2022 1N Kalpa \u2022 1N Tabo \u2022 2N Kaza \u2022 1N Kalpa \u2022 1N Shimla",
+      "highlights": "2 Flights 7 Hotels 5 Activities 9 Transfers",
+      "cover": "tours/winter-in-spiti.webp",
+      "priority": 4
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 10,
+    "fields": {
+      "name": "Gems of Nepal",
+      "slug": "gems-of-nepal",
+      "category": "International",
+      "nights": 5,
+      "route": "2N Kathmandu \u2022 2N Pokhara \u2022 1N Kathmandu",
+      "highlights": "3 Hotels 4 Activities 6 Transfers",
+      "cover": "tours/gems-of-nepal.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 11,
+    "fields": {
+      "name": "Discover Baku",
+      "slug": "discover-baku",
+      "category": "International",
+      "nights": 5,
+      "route": "5N Baku",
+      "highlights": "1 Hotel 4 Activities 2 Transfers",
+      "cover": "tours/discover-baku.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 12,
+    "fields": {
+      "name": "Mauritius Beach Escape",
+      "slug": "mauritius-beach-escape",
+      "category": "International",
+      "nights": 4,
+      "route": "4N Mauritius",
+      "highlights": "1 Hotel 4 Activities",
+      "cover": "tours/mauritius-beach-escape.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 13,
+    "fields": {
+      "name": "Kashmir Valley",
+      "slug": "kashmir-valley",
+      "category": "Domestic",
+      "nights": 6,
+      "route": "1N Srinagar \u2022 1N Sonmarg \u2022 2N Pahalgam \u2022 1N Gulmarg \u2022 1N Srinagar",
+      "highlights": "5 Hotels 8 Activities 7 Transfers",
+      "cover": "tours/kashmir-valley.webp",
+      "priority": 1
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 14,
+    "fields": {
+      "name": "Almaty Getaway",
+      "slug": "almaty-getaway",
+      "category": "International",
+      "nights": 5,
+      "route": "5N Almaty",
+      "highlights": "1 Hotel 4 Activities 2 Transfers",
+      "cover": "tours/almaty-getaway.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 15,
+    "fields": {
+      "name": "Goa Beach Break",
+      "slug": "goa-beach-break",
+      "category": "Domestic",
+      "nights": 4,
+      "route": "4N Goa",
+      "highlights": "1 Hotel 3 Activities 2 Transfers",
+      "cover": "tours/goa-beach-break.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 16,
+    "fields": {
+      "name": "Kandooma Maldives",
+      "slug": "kandooma-maldives",
+      "category": "International",
+      "nights": 4,
+      "route": "4N Maldives",
+      "highlights": "2 Hotels 2 Activities 2 Transfers",
+      "cover": "tours/kandooma-maldives.webp",
+      "priority": 5
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 17,
+    "fields": {
+      "name": "Kerala Hills & Backwaters",
+      "slug": "kerala-hills-backwaters",
+      "category": "Domestic",
+      "nights": 4,
+      "route": "2N Munnar \u2022 1N Thekkady \u2022 1N Alleppey",
+      "highlights": "3 Hotels 6 Activities 6 Transfers",
+      "cover": "tours/kerala-hills-backwaters.webp",
+      "priority": 6
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 18,
+    "fields": {
+      "name": "Gujarat Heritage & Gir",
+      "slug": "gujarat-heritage-gir",
+      "category": "Domestic",
+      "nights": 4,
+      "route": "1N Ahmedabad \u2022 1N Dwarka \u2022 1N Somnath \u2022 1N Sasan Gir",
+      "highlights": "4 Hotels 4 Activities 6 Transfers",
+      "cover": "tours/gujarat-heritage-gir.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 19,
+    "fields": {
+      "name": "Dubai & Abu Dhabi",
+      "slug": "dubai-abu-dhabi",
+      "category": "International",
+      "nights": 6,
+      "route": "4N Dubai \u2022 2N Abu Dhabi",
+      "highlights": "2 Hotels 5 Activities 1 Transfer",
+      "cover": "tours/dubai-abu-dhabi.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 20,
+    "fields": {
+      "name": "Vietnam Coast",
+      "slug": "vietnam-coast",
+      "category": "International",
+      "nights": 6,
+      "route": "3N Phu Quoc \u2022 3N Da Nang",
+      "highlights": "2 Hotels 5 Activities 4 Transfers",
+      "cover": "tours/vietnam-coast.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 21,
+    "fields": {
+      "name": "Krabi & Phuket",
+      "slug": "krabi-phuket",
+      "category": "International",
+      "nights": 4,
+      "route": "2N Krabi \u2022 2N Phuket",
+      "highlights": "2 Hotels 3 Activities 2 Transfers",
+      "cover": "tours/krabi-phuket.webp",
+      "priority": 7
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 22,
+    "fields": {
+      "name": "Shimla & Manali",
+      "slug": "shimla-manali",
+      "category": "Domestic",
+      "nights": 5,
+      "route": "2N Shimla \u2022 3N Manali",
+      "highlights": "2 Hotels 5 Activities 6 Transfers",
+      "cover": "tours/shimla-manali.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 23,
+    "fields": {
+      "name": "Japan by Rail",
+      "slug": "japan-by-rail",
+      "category": "International",
+      "nights": 7,
+      "route": "3N Tokyo \u2022 2N Kyoto \u2022 2N Osaka",
+      "highlights": "3 Hotels 6 Activities 2 Transfers",
+      "cover": "tours/japan-by-rail.webp",
+      "priority": 3
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 24,
+    "fields": {
+      "name": "Hong Kong & Macau",
+      "slug": "hong-kong-macau",
+      "category": "International",
+      "nights": 6,
+      "route": "4N Hong Kong \u2022 2N Macau",
+      "highlights": "2 Hotels 7 Activities 1 Transfer",
+      "cover": "tours/hong-kong-macau.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 25,
+    "fields": {
+      "name": "Philippines Island Hopping",
+      "slug": "philippines-island-hopping",
+      "category": "International",
+      "nights": 7,
+      "route": "3N Cebu \u2022 2N Boracay \u2022 2N Manila",
+      "highlights": "3 Hotels 4 Activities 6 Transfers",
+      "cover": "tours/philippines-island-hopping.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 26,
+    "fields": {
+      "name": "Sikkim & Darjeeling",
+      "slug": "sikkim-darjeeling",
+      "category": "Domestic",
+      "nights": 5,
+      "route": "2N Gangtok \u2022 1N Pelling \u2022 2N Darjeeling",
+      "highlights": "3 Hotels 5 Activities 6 Transfers",
+      "cover": "tours/sikkim-darjeeling.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 27,
+    "fields": {
+      "name": "Scenic Sri Lanka",
+      "slug": "scenic-sri-lanka",
+      "category": "International",
+      "nights": 6,
+      "route": "2N Kandy \u2022 1N Nuwara Eliya \u2022 2N Bentota \u2022 1N Colombo",
+      "highlights": "4 Hotels 5 Activities 7 Transfers",
+      "cover": "tours/scenic-sri-lanka.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 28,
+    "fields": {
+      "name": "Andaman Islands",
+      "slug": "andaman-islands",
+      "category": "Domestic",
+      "nights": 5,
+      "route": "1N Port Blair \u2022 2N Havelock \u2022 1N Neil Island \u2022 1N Port Blair",
+      "highlights": "4 Hotels 16 Activities 6 Transfers",
+      "cover": "tours/andaman-islands.webp",
+      "priority": 100
+    }
+  },
+  {
+    "model": "trips.tour",
+    "pk": 29,
+    "fields": {
+      "name": "Royal Rajasthan",
+      "slug": "royal-rajasthan",
+      "category": "Domestic",
+      "nights": 5,
+      "route": "2N Jaipur \u2022 1N Jodhpur \u2022 2N Jaisalmer",
+      "highlights": "4 Hotels 5 Activities 6 Transfers",
+      "cover": "tours/royal-rajasthan.webp",
+      "priority": 8
+    }
+  }
+]

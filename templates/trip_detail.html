@@ -1,0 +1,62 @@
+<div class="print-head"><img src="/static/brand-light.png" alt="Fun Family Holidays" width="90"><div><b>Fun Family Holidays</b><span>{{ phone }} · {{ emails.sales }}</span><span>{{ site_url }}</span></div></div>
+<div class="print-foot">Sample itinerary for {{ tour.name }}. Timings, activities and inclusions depend on your dates and final quote. Contact {{ emails.sales }} · {{ phone }}</div>
+<section class="trip-intro tour-hero">
+<div class="wrap">
+<div class="trip-title"><div><div class="eyebrow">{{ tour.category|upper }} HOLIDAY</div><h1>{{ tour.name }}</h1>
+<div class="journey-meta"><b><i class="bi bi-calendar3"></i> {{ tour.nights|add:1 }} days · {{ tour.nights }} nights</b><span><i class="bi bi-geo-alt"></i> {{ tour.route }}</span></div></div>
+<button class="printtrip" aria-label="Print itinerary" type="button"><i class="bi bi-printer"></i> Print itinerary</button></div>
+<div class="trip-photos">
+{% for pic in tour.destination.gallery %}<button data-picture="{{ pic.caption }}" aria-label="View {{ pic.caption }} photo" {% if forloop.counter > 3 %}class="extra-shot"{% endif %}>
+<img src="/static/{{ pic.photo }}" alt="{{ pic.caption }}" {% if forloop.first %}fetchpriority="high"{% endif %}>
+{% if forloop.counter == 3 %}<span><i class="bi bi-grid"></i> All {{ tour.destination.gallery|length }} photos</span>{% endif %}</button>
+{% empty %}<img src="/static/{{ tour.cover }}" alt="{{ tour.name }}">{% endfor %}
+</div>
+<div class="quick-facts">
+<div><i class="bi bi-calendar-week"></i><small>Duration</small><strong>{{ tour.nights|add:1 }}D / {{ tour.nights }}N</strong></div>
+<div><i class="bi bi-geo-alt"></i><small>Destinations</small><strong>{{ stops|length }} stop{{ stops|length|pluralize }}</strong></div>
+<div><i class="bi bi-building"></i><small>Stays</small><strong>3★ &amp; 4★ hotels</strong></div>
+<div><i class="bi bi-globe-asia-australia"></i><small>Type</small><strong>{{ tour.category }}</strong></div>
+</div>
+</div>
+</section>
+{% include 'viewer.html' %}
+<div class="wrap journey-nav"><a href="#summary">Overview</a><a href="#route">Day by day</a><a href="#sleep">Stay & meals</a><a href="#terms">Booking details</a></div>
+<div class="wrap split tripbody"><section>
+<div id="summary"><div class="eyebrow">YOUR HOLIDAY</div><h2>Trip overview</h2></div>
+<p>{{ tour.destination.intro }}</p>
+<div class="route-steps">{% for s in stops %}<div><b>{{ forloop.counter }}</b><span>{{ s.city }}<small>{{ s.nights }} night{{ s.nights|pluralize }}</small></span></div>{% endfor %}</div>
+<div class="facts">{% for fact in facts %}<span>{{ fact }}</span>{% endfor %}<span>3-star &amp; 4-star hotels</span></div>
+<div class="itinerary-title" id="route"><h2>Day by day</h2><button type="button" id="toggle-days">Expand all</button></div>
+<p class="sample">This is a sample itinerary. Timings, activities and inclusions depend on your dates and final quote.</p>
+{% for day in itinerary %}
+<div class="day"><details class="trip-day" {% if forloop.first %}open{% endif %}>
+<summary><span>Day {{ forloop.counter }}</span><strong>{{ day.activity }}</strong><i class="bi bi-chevron-down"></i></summary>
+<div class="day-content"><p>{{ day.paragraph }}</p>
+{% for ride in day.rides %}<div class="ride"><i class="bi bi-car-front"></i> {{ ride }}</div>{% endfor %}
+{% for event in day.events %}
+<article class="experience">
+<div class="exp-head"><img loading="lazy" src="/static/{{ event.photo }}" alt="{{ event.title }}">
+<div><small>{% if event.sight %}Sightseeing{% else %}Activity{% endif %}{% if event.duration %} · {{ event.duration }}{% endif %}</small>
+<h3>{{ event.title }}</h3>
+{% for fact in event.details %}<div class="exp-fact">{{ fact }}</div>{% endfor %}</div></div>
+{% if event.story %}<p class="activity-story">{{ event.story }}</p>{% endif %}
+{% if event.points %}<ul class="sights">{% for point in event.points %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}
+{% if event.included or event.excluded %}<details class="coverage"><summary>Activity details & inclusions</summary>
+{% if event.included %}<h4>Included in this plan</h4><ul>{% for line in event.included %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+{% if event.excluded %}<h4>Not included</h4><ul>{% for line in event.excluded %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+</details>{% endif %}</article>
+{% endfor %}
+<div class="day-end"><span><i class="bi bi-moon-stars"></i> {% if day.overnight %}Overnight in {{ day.overnight }}{% else %}Departure day{% endif %}</span>
+{% if day.meals %}<span><i class="bi bi-cup-hot"></i> {{ day.meals }}</span>{% endif %}</div>
+</div></details></div>
+{% endfor %}
+<h2 id="sleep">Stay & meals</h2>
+<p>3-star &amp; 4-star hotels</p>
+{% for s in stops %}<div class="stop"><i class="bi bi-geo-alt"></i> {{ s.city }} <small>{{ s.nights }} night{{ s.nights|pluralize }}</small></div>{% endfor %}
+<p>Meals listed under each day are part of the proposed plan. Let us know about dietary preferences, extra beds and room arrangements when you enquire.</p>
+<h2 id="terms">Before you book</h2>
+<p class="advice">{{ tour.destination.tip }}</p>
+<details open><summary>What does my quote cover?</summary><p>Check your personalised FunFamily Holidays quote for transport, sightseeing tickets, meals, flights, baggage{% if tour.category == 'International' %}, visa fees, insurance{% endif %} and taxes. Please confirm any promotional extras and charges for optional activities before booking.</p></details>
+<details><summary>Can we change the itinerary?</summary><p>Tell us your departure city, group size, children’s ages and preferred pace. We’ll check which visits or dates can change and explain any difference in price.</p></details>
+<details><summary>Changes and cancellations</summary><p>Cancellation and date-change charges vary by travel date and supplier. Ask for the applicable cut-off dates and refund terms with your written quote before paying.</p></details>
+<details><summary>Payment policy</summary>{% include 'payment.html' %}</details>

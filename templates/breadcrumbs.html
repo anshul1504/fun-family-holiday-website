@@ -1,0 +1,7 @@
+{% if not home %}{% if tour or stay %}<div class="detail-trail">{% endif %}<nav class="crumbs wrap" aria-label="Breadcrumb">
+<a href="/">{% if tour or stay %}<i class="bi bi-house-door" aria-hidden="true"></i> {% endif %}Home</a>
+{% if tour %}<a href="/tours/">Packages</a><a href="/tours/?category={{ tour.category }}">{{ tour.category }}</a>
+{% elif stay %}<a href="/hotels/">Hotels</a>
+{% elif category %}<a href="/tours/">Packages</a>{% endif %}
+<span aria-current="page">{% if tour %}{{ tour.name }}{% elif info %}{{ info }}{% elif category %}{{ category }}{% elif request.path == '/plan/' %}Plan my trip{% else %}All packages{% endif %}</span>
+</nav>{% if tour or stay %}</div>{% endif %}{% endif %}

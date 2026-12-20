@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero blog-hero"><div class="wrap"><div class="eyebrow">TRAVEL BLOG</div><h1>Destination guides for <em>family holidays</em></h1><p>Best time to visit, how to reach, sample itineraries and practical tips for {{ posts|length }} destinations across India and abroad.</p>
+<div class="chips"><a href="/blog/" {% if not kind %}aria-current="true"{% endif %}>All guides</a><a href="/blog/?type=india" {% if kind == 'india' %}aria-current="true"{% endif %}>India</a><a href="/blog/?type=international" {% if kind == 'international' %}aria-current="true"{% endif %}>International</a></div></div></section>
+<section class="wrap block"><div class="blog-grid">{% for p in posts %}
+<article class="blog-card"><a class="bimg" href="/blog/{{ p.slug }}/"><img loading="lazy" src="/static/{{ p.image }}" alt="{{ p.place }} travel guide"><span>{{ p.country }}</span></a>
+<div><small><i class="bi bi-clock"></i> {{ p.tour.nights|add:1 }} day itinerary · Best: {{ p.g.best }}</small><h2><a href="/blog/{{ p.slug }}/">{{ p.place }} Travel Guide</a></h2><p>{{ p.excerpt }}</p><a class="more" href="/blog/{{ p.slug }}/">Read the guide <i class="bi bi-arrow-right"></i></a></div></article>{% endfor %}</div></section>
+{% endblock %}

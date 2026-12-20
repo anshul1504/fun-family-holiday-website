@@ -1,0 +1,34 @@
+<div class="mast">
+<header class="wrap topbar">
+<a href="/" class="brand"><img src="/static/brand-light.png" alt="FunFamily Holidays home" width="116" height="74"></a>
+<nav id="navigation" aria-label="Main">
+<a href="/" {% if home %}aria-current="page"{% endif %}>Home</a>
+<div class="holiday-nav">
+<button type="button" id="holiday-toggle" aria-controls="holiday-links" aria-expanded="false" {% if '/tours/' in request.path %}class="active"{% endif %}>Holidays <i class="bi bi-chevron-down"></i></button>
+<div id="holiday-links" hidden>
+<div class="routes">
+<a href="/tours/?category=Domestic"><i class="bi bi-map"></i>Domestic<small>Discover India</small></a>
+<a href="/tours/?category=International"><i class="bi bi-globe2"></i>International<small>Explore the world</small></a>
+<a href="/tours/">All packages <i class="bi bi-arrow-up-right"></i></a>
+</div>
+<div class="themes"><strong>Holiday styles</strong>
+<a href="/tours/?style=beach"><i class="bi bi-water"></i> Beach escapes</a>
+<a href="/tours/?style=mountains"><i class="bi bi-snow"></i> Mountains</a>
+<a href="/tours/?style=city"><i class="bi bi-buildings"></i> City breaks</a>
+<a href="/tours/?style=heritage"><i class="bi bi-bank"></i> Heritage trips</a>
+<a href="/tours/?style=wildlife"><i class="bi bi-tree"></i> Nature &amp; wildlife</a>
+</div>
+</div></div>
+<a href="/hotels/" {% if '/hotels/' in request.path %}class="active"{% endif %}>Hotels</a>
+<a href="/gallery/" {% if request.path == '/gallery/' %}aria-current="page"{% endif %}>Gallery</a>
+<a href="/blog/" {% if '/blog/' in request.path %}class="active"{% endif %}>Blog</a>
+<a href="/about/" {% if info == 'About us' %}aria-current="page"{% endif %}>About Us</a>
+<a href="/contact/" {% if request.path == '/contact/' %}aria-current="page"{% endif %}>Contact</a>
+</nav>
+<div class="actions">
+<form action="/tours/" id="nav-search" role="search"><input name="q" type="search" placeholder="Search trips or hotels" aria-label="Search trips or hotels" aria-controls="matches" required><button aria-label="Search"><i class="bi bi-search"></i></button><div id="matches" hidden></div></form>
+<a class="action" href="/plan/">Plan my trip <i class="bi bi-arrow-up-right"></i></a>
+<button id="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="navigation"><i class="bi bi-list"></i></button>
+</div>
+
+</header></div>

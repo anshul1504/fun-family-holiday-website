@@ -1,0 +1,30 @@
+<section class="discover-band"><div class="wrap">
+<div class="eyebrow">FIND YOUR HOLIDAY</div><h2>What’s your travel style?</h2>
+<div class="style-grid">
+<a href="/tours/?style=beach"><img loading="lazy" src="/static/places/u15.webp" alt="Maldives lagoon"><span>Beach escapes</span></a>
+<a href="/tours/?style=mountains"><img loading="lazy" src="/static/places/25.webp" alt="Snow-covered Himalayan peak"><span>Mountains</span></a>
+<a href="/tours/?style=heritage"><img loading="lazy" src="/static/places/u22.webp" alt="Traditional streets of Kyoto"><span>Heritage trips</span></a>
+<a href="/tours/?style=city"><img loading="lazy" src="/static/places/u0.webp" alt="Dubai skyline"><span>City breaks</span></a>
+<a href="/tours/?style=wildlife"><img loading="lazy" src="/static/experiences/17-1.webp" alt="Lion at Gir"><span>Nature & wildlife</span></a>
+</div></div></section>
+<section class="wrap block stay-picks"><div class="heading"><div><div class="eyebrow">HOTELS & RESORTS</div><h2>Stays worth the journey</h2></div><a class="more" href="/hotels/">All hotels ↗</a></div>{% include 'staycards.html' %}</section>
+<section class="wrap block time-off"><div class="eyebrow">PLAN BY DURATION</div><h2>How long can you get away?</h2>
+<div class="lengths">
+<a href="/tours/?duration=short"><i class="bi bi-sun"></i>Up to 4 nights<small>Goa, Dubai & more ↗</small></a>
+<a href="/tours/?duration=medium"><i class="bi bi-calendar-week"></i>5–6 nights<small>Kashmir, Bali & more ↗</small></a>
+<a href="/tours/?duration=long"><i class="bi bi-luggage"></i>7+ nights<small>Japan, Spiti & more ↗</small></a>
+</div></section>
+<section class="wrap block home-story"><img src="/static/generations.webp" loading="lazy" alt="Three generations on a mountain walk">
+<div><div class="eyebrow">ABOUT FUNFAMILY HOLIDAYS</div><h2>Room for everyone’s <em>idea of fun.</em></h2>
+<p>Some of you want an early morning trek. Others want a slow breakfast with a view. Tell us who’s coming and we’ll plan the route, rooms and rest days around your group.</p>
+<div class="history"><div><strong>11+</strong> Years in travel</div><div><strong>7,000+</strong> Happy clients</div></div>
+<a href="/about/" class="more">Our approach ↗</a></div></section>
+<section class="wrap block memories"><div class="heading"><div><div class="eyebrow">PHOTO GALLERY</div><h2>A closer look</h2></div><a href="/gallery/" class="more">Full gallery ↗</a></div>
+<div class="snaps">{% for t in popular|slice:":5" %}<button data-picture="{{ t.destination.gallery.1.caption }}" data-url="/tours/{{ t.slug }}/"><img loading="lazy" src="/static/{{ t.destination.gallery.1.photo }}" alt="{{ t.destination.gallery.1.caption }}"><span>{{ t.destination.place }} <i class="bi bi-arrows-angle-expand"></i></span></button>{% endfor %}</div>
+{% include 'viewer.html' %}</section>
+{% include 'reviews.html' %}
+<section class="wrap block home-faq"><div><div class="eyebrow">BEFORE YOU BOOK</div><h2>Travel questions</h2><a class="more" href="/faq/">All FAQs ↗</a></div>
+<div><details open><summary>Can we change the daily plan?</summary><p>Yes, tell us the places you want to keep and where you’d like an extra night. We’ll check availability and pricing. Group departures may have fixed schedules.</p></details>
+<details><summary>What details do you need for a family quote?</summary><p>Include your departure city, dates, number of adults, children’s ages and preferred budget in your <a href="/plan/">trip enquiry</a>.</p></details>
+<details><summary>Can I book just a hotel?</summary><p>Use the <a href="/hotels/#request">hotel enquiry form</a> to request any property with your check-in, check-out and total guests.</p></details>
+<details><summary>When do I need to pay?</summary><p>Flights require full payment at booking. Land packages require a 25% advance at blocking. See our <a href="/payment-policy/">payment schedule</a> for the remaining dates.</p></details></div></section>

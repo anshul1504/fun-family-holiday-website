@@ -1,0 +1,364 @@
+[
+  {
+    "name": "The Taj Mahal Palace",
+    "slug": "the-taj-mahal-palace",
+    "city": "Mumbai",
+    "area": "Colaba waterfront",
+    "near": "Gateway of India and the museums of Kala Ghoda",
+    "tip": "Ask for a sea-facing room if the harbour view matters to you.",
+    "photos": [
+      {
+        "file": "0_21",
+        "source": "https://dreamofacity.files.wordpress.com/2018/05/1-taj-mahal-palace.jpg?w=1280"
+      },
+      {
+        "file": "0_22",
+        "source": "https://a.travel-assets.com/findyours-php/viewfinder/images/res40/36000/36148.jpg"
+      }
+    ],
+    "website": "https://www.tajhotels.com/en-in/hotels/taj-mahal-palace-mumbai"
+  },
+  {
+    "name": "ITC Grand Chola",
+    "slug": "itc-grand-chola",
+    "city": "Chennai",
+    "area": "Guindy",
+    "near": "Guindy and the temples of Mylapore",
+    "tip": "Share your arrival time and whether you need an airport transfer.",
+    "photos": [
+      {
+        "file": "1_22",
+        "source": "https://resize.indiatvnews.com/en/resize/newbucket/1200_-/2021/01/itc-grand-chola-chennai-1609651608.jpg"
+      },
+      {
+        "file": "1_24",
+        "source": "https://foto.hrsstatic.com/fotos/0/2/800/458/80/000000/http%3A%2F%2Ffoto-origin.hrsstatic.com%2Ffoto%2Fdms%2F578445%2FAMADEUS%2F3dca9734fdae44f880c56f79b8d6ade8.jpeg/f97a8559dbd646ab3fc8d28bb0c86eec/2000%2C1333/6/ITC_Grand_Chola_a_Luxury_Collection_Hotel_Chennai-Chennai-Aussenansicht-3-578445.jpg"
+      }
+    ],
+    "website": "https://www.itchotels.com/in/en/itcgrandchola-chennai"
+  },
+  {
+    "name": "Hyatt Regency Delhi",
+    "slug": "hyatt-regency-delhi",
+    "city": "New Delhi",
+    "area": "Bhikaji Cama Place",
+    "near": "Hauz Khas and Lodhi Garden",
+    "tip": "Mention an early arrival if you are coming off an overnight flight.",
+    "photos": [
+      {
+        "file": "2_20",
+        "source": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/c9/d8/8c/hotel-exterior.jpg?h=800&s=1&w=1400"
+      },
+      {
+        "file": "2_21",
+        "source": "https://www.momondo.in/himg/27/d4/79/ice-56602-44428710-875024.jpg"
+      }
+    ],
+    "website": "https://www.hyatt.com/hyatt-regency/en-US/delrd-hyatt-regency-delhi"
+  },
+  {
+    "name": "JW Marriott Mumbai Juhu",
+    "slug": "jw-marriott-mumbai-juhu",
+    "city": "Mumbai",
+    "area": "Juhu Beach",
+    "near": "Juhu Beach and the caf\u00e9s of Bandra",
+    "tip": "Ask about ocean-facing rooms and connecting rooms for families.",
+    "photos": [
+      {
+        "file": "3_22",
+        "source": "https://photos.hotelbeds.com/giata/original/13/139575/139575a_hb_a_023.jpg"
+      },
+      {
+        "file": "3_20",
+        "source": "https://media.luxeglobalawards.com/cdn-cgi/image/format%3Dauto%2Cwidth%3D1920/production/1742897598526-Infinty_Pool_.jpg"
+      },
+      {
+        "file": "3_23",
+        "source": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/b7/e4/b8/jw-marriott-mumbai-juhu.jpg?h=-1&s=1&w=1400"
+      }
+    ],
+    "website": "https://www.marriott.com/en-us/hotels/bomjw-jw-marriott-mumbai-juhu/overview/"
+  },
+  {
+    "name": "Radisson Blu Plaza Delhi Airport",
+    "slug": "radisson-blu-plaza-delhi-airport",
+    "city": "New Delhi",
+    "area": "Near IGI Airport",
+    "near": "Aerocity and South Delhi",
+    "tip": "Include your flight number and terminal when requesting transfer options.",
+    "photos": [
+      {
+        "file": "4_22",
+        "source": "https://media.radissonhotels.net/image/radisson-blu-plaza-hotel-delhi-airport/exteriorview/16256-114048-f63647010_3xl.jpg?impolicy=HomeHero"
+      },
+      {
+        "file": "4_20",
+        "source": "https://image.wedmegood.com/resized/1000X/uploads/member/41804/1715585234_exterior_day_view.jpg?crop=7%2C95%2C1010%2C568"
+      }
+    ],
+    "website": "https://www.radissonhotels.com/en-us/hotels/radisson-blu-new-delhi-airport"
+  },
+  {
+    "name": "Novotel Goa Candolim",
+    "slug": "novotel-goa-candolim",
+    "city": "Goa",
+    "area": "Candolim",
+    "near": "Candolim Beach and Fort Aguada",
+    "tip": "Let us know if you need an extra bed or a room near the pool.",
+    "photos": [
+      {
+        "file": "5_5",
+        "source": "https://m.ahstatic.com/is/image/accorhotels/8855-1:4by3?$1024_768$"
+      },
+      {
+        "file": "5_6",
+        "source": "https://m.ahstatic.com/is/image/accorhotels/aja_p_4648-46:4by3?$1024_768$"
+      },
+      {
+        "file": "5_7",
+        "source": "https://m.ahstatic.com/is/image/accorhotels/aja_p_4172-47:4by3?$1024_768$"
+      }
+    ],
+    "website": "https://all.accor.com/hotel/8855/index.en.shtml"
+  },
+  {
+    "name": "Hilton Jaipur",
+    "slug": "hilton-jaipur",
+    "city": "Jaipur",
+    "area": "Hawa Sadak",
+    "near": "City Palace and Hawa Mahal",
+    "tip": "Tell us how much sightseeing time you want before your onward journey.",
+    "photos": [
+      {
+        "file": "6_21",
+        "source": "https://r1imghtlak.mmtcdn.com/c3a5d5c6ece511e98a120242ac110005.jpg"
+      },
+      {
+        "file": "6_24",
+        "source": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/81/40/4e/hilton-jaipur-exterior.jpg?h=400&s=1&w=500"
+      }
+    ],
+    "website": "https://www.hilton.com/en/hotels/jaighhi-hilton-jaipur/"
+  },
+  {
+    "name": "Sarovar Portico Jaipur",
+    "slug": "sarovar-portico-jaipur",
+    "city": "Jaipur",
+    "area": "Vaishali Nagar",
+    "near": "The old city and Albert Hall Museum",
+    "tip": "Share your train or flight timing to plan your arrival.",
+    "photos": [
+      {
+        "file": "7_2",
+        "source": "https://www.sarovarhotels.com/_pimg/iC30Dt1D4O9HMArA_sarovar-portico-jaipur_mosaic_1.jpg?auto=format%2Ccompress&q=80&w=1080"
+      },
+      {
+        "file": "7_3",
+        "source": "https://www.sarovarhotels.com/_pimg/e7P1YDRNcDo-efO2_sarovar-portico-jaipur_mosaic_2.jpg?auto=format%2Ccompress&q=80&w=750"
+      }
+    ],
+    "website": "https://www.sarovarhotels.com/hotels-in-jaipur/sarovar-portico-jaipur"
+  },
+  {
+    "name": "Ramada by Wyndham Udaipur Resort and Spa",
+    "slug": "ramada-by-wyndham-udaipur-resort-and-spa",
+    "city": "Udaipur",
+    "area": "Hills of Udaipur",
+    "near": "Lake Pichola and the old city",
+    "tip": "Ask about step-free access if travelling with older family members.",
+    "photos": [
+      {
+        "file": "8_0",
+        "source": "https://assets.simplotel.com/simplotel/image/upload/w_1200,h_630,c_fill,g_auto,f_auto,q_auto/ramada-by-wyndham-udaipur-resort-and-spa/Ramada-4_4bea5fd4.jpg"
+      },
+      {
+        "file": "8_2",
+        "source": "https://assets.simplotel.com/simplotel/image/upload/w_1200,h_800,c_fill,g_auto,f_auto,q_auto/ramada-by-wyndham-udaipur-resort-and-spa/deluxe-room"
+      }
+    ],
+    "website": "https://www.ramadaudaipur.com/"
+  },
+  {
+    "name": "Lemon Tree Premier Jaipur",
+    "slug": "lemon-tree-premier-jaipur",
+    "city": "Jaipur",
+    "area": "Bani Park",
+    "near": "Jaipur markets and Jantar Mantar",
+    "tip": "Share your room configuration and preferred breakfast arrangements.",
+    "photos": [
+      {
+        "file": "9_5",
+        "source": "https://www.lemontreehotels.com/uploads/hotelslider/23_59_2023_11_59_40facade-jaipur.jpg"
+      },
+      {
+        "file": "9_6",
+        "source": "https://www.lemontreehotels.com/uploads/hotelslider/23_35_2023_11_35_08Deluxe-Room.jpg"
+      },
+      {
+        "file": "9_7",
+        "source": "https://www.lemontreehotels.com/uploads/hotelslider/23_35_2023_11_35_08Board-Room.jpg"
+      }
+    ],
+    "website": "https://www.lemontreehotels.com/lemon-tree-premier/jaipur/bani-park-hotels"
+  },
+  {
+    "name": "Pride Plaza Hotel Aerocity",
+    "slug": "pride-plaza-hotel-aerocity",
+    "city": "New Delhi",
+    "area": "Aerocity",
+    "near": "Aerocity and Qutub Minar",
+    "tip": "For a short stopover, include your flight times in the enquiry.",
+    "photos": [
+      {
+        "file": "10_1",
+        "source": "https://www.pridehotel.com/_next/image?url=https%3A%2F%2Fcdn.cinuniverse.com%2FPrideHotels%2Fuploads%2Fproperty_thumbnail_6b1859e3-1529-4760-805c-3ee4979af854.jpg&w=1920&q=75"
+      },
+      {
+        "file": "10_7",
+        "source": "https://www.pridehotel.com/_next/image?url=https%3A%2F%2Fcdn.cinuniverse.com%2FPrideHotels%2Fuploads%2Froom_d7cc7035-1105-4b5b-8649-07427e67eddf.jpeg&w=828&q=75"
+      }
+    ],
+    "website": "https://www.pridehotel.com/pride-plaza-aerocity-hotels"
+  },
+  {
+    "name": "Country Inn & Suites by Radisson Sahibabad",
+    "slug": "country-inn-suites-by-radisson-sahibabad",
+    "city": "Ghaziabad",
+    "area": "Sahibabad",
+    "near": "East Delhi and the NCR",
+    "tip": "For a group stay, specify the number of rooms and meal requirements.",
+    "photos": [
+      {
+        "file": "11_20",
+        "source": "https://media.radissonhotels.net/image/country-inn-suites-by-radisson-sahibabad/exterior/16256-114467-f86620511_3XL.jpg?impolicy=Card"
+      },
+      {
+        "file": "11_23",
+        "source": "https://caribbeanholidaysinternational.com/assets/admin/upload/17022022135315_image.jpg"
+      }
+    ],
+    "website": "https://www.radissonhotels.com/en-us/hotels/country-inn-sahibabad"
+  },
+  {
+    "name": "ZANA Lake Resort",
+    "slug": "zana-lake-resort",
+    "city": "Udaipur",
+    "area": "Udai Sagar Lake",
+    "near": "Lake views and a day in Udaipur",
+    "tip": "Ask about lakefront rooms with a balcony or private garden.",
+    "photos": [
+      {
+        "file": "12_3",
+        "source": "https://zanaresorts.com/wp-content/uploads/2022/08/Lakefront-room-with-Private-Garden-ZANA-Lake-Resort-Udaipur-3.jpg"
+      },
+      {
+        "file": "12_1",
+        "source": "https://zanaresorts.com/wp-content/uploads/2022/08/Lakefront-room-with-Private-Garden-ZANA-Lake-Resort-Udaipur.jpg"
+      },
+      {
+        "file": "12_2",
+        "source": "https://zanaresorts.com/wp-content/uploads/2022/08/Private-Garden-Lakefront-Room-with-Private-Garden-ZANA-Lake-Resort-Udaipur.jpg"
+      }
+    ],
+    "website": "https://zanaresorts.com/zana-lake-resort-udaipur/"
+  },
+  {
+    "name": "Summit Swiss Heritage Hotel & Spa",
+    "slug": "summit-swiss-heritage-hotel-spa",
+    "city": "Darjeeling",
+    "area": "Darjeeling hills",
+    "near": "The Himalayan Railway and tea estates",
+    "tip": "Mention hill access or luggage assistance requirements.",
+    "photos": [
+      {
+        "file": "13_20",
+        "source": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/34/e6/27/summit-swiss-heritage.jpg?h=500&s=1&w=900"
+      },
+      {
+        "file": "13_22",
+        "source": "https://assets.simplotel.com/simplotel/image/upload/w_5000%2Ch_2812/x_0%2Cy_317%2Cw_5000%2Ch_2178%2Cr_0%2Cc_crop/q_60%2Cw_1400%2Cdpr_1%2Cf_auto%2Cfl_progressive%2Cc_limit/summit-hotels-resorts/SWISS_HERITAGE_2_f4yqla"
+      }
+    ],
+    "website": "https://www.summithotels.in/hotel-directory/darjeeling-hotels.html"
+  },
+  {
+    "name": "Yashshree Mall Road",
+    "slug": "yashshree-mall-road",
+    "city": "Darjeeling",
+    "area": "Mall Road",
+    "near": "Chowrasta and local tea shops",
+    "tip": "Ask about room views and the nearest vehicle drop-off.",
+    "photos": [
+      {
+        "file": "14_5",
+        "source": "https://www.sumiyashshreehotels.com/Uploads/Rooms/img_47a5f0d0-11b4-45c8-a601-a4c1c8b1894a.webp"
+      },
+      {
+        "file": "14_8",
+        "source": "https://www.sumiyashshreehotels.com/Uploads/Rooms/img_43f3d096-32f6-46e9-b275-f9cbfcb2e06a.webp"
+      }
+    ],
+    "website": "https://www.sumiyashshreehotels.com/yashshree-mall-road-darjeeling"
+  },
+  {
+    "name": "juSTa Rajputana Resort & Convention Centre",
+    "slug": "justa-rajputana-resort-convention-centre",
+    "city": "Udaipur",
+    "area": "Udaipur",
+    "near": "City Palace and Jagdish Temple",
+    "tip": "Include the size of your group for room and event enquiries.",
+    "photos": [
+      {
+        "file": "15_0",
+        "source": "https://www.justahotels.com/wp-content/uploads/2025/11/Rajputana-1.png"
+      },
+      {
+        "file": "15_1",
+        "source": "https://www.justahotels.com/wp-content/uploads/2025/11/Rajputana-2.png"
+      },
+      {
+        "file": "15_2",
+        "source": "https://www.justahotels.com/wp-content/uploads/2025/11/Rajputana-3.png"
+      }
+    ],
+    "website": "https://www.justahotels.com/hotels/udaipur/justa-rajputana-resort-convention-centre/"
+  },
+  {
+    "name": "Club Mahindra Varca Beach",
+    "slug": "club-mahindra-varca-beach",
+    "city": "Goa",
+    "area": "South Goa",
+    "near": "Varca Beach and the villages of South Goa",
+    "tip": "Check eligibility, dates and room occupancy before finalising your stay.",
+    "photos": [
+      {
+        "file": "16_0",
+        "source": "https://www.clubmahindra.com/storage/app/media/Resort/Club%20Mahindra%20Varca%20Goa/VARC_Exterior_04.jpg"
+      },
+      {
+        "file": "16_2",
+        "source": "https://static3.clubmahindra.com/storage/app/media/Varca Goa/club-mahindra-varca-web-1.webp"
+      }
+    ],
+    "website": "https://www.clubmahindra.com/our-resorts/club-mahindra-varca-beach-resort-in-goa"
+  },
+  {
+    "name": "Sterling Munnar",
+    "slug": "sterling-munnar",
+    "city": "Munnar",
+    "area": "Kerala hills",
+    "near": "Tea estates and the Munnar hills",
+    "tip": "Ask about hillside access and car transfers for your group.",
+    "photos": [
+      {
+        "file": "17_22",
+        "source": "https://images.trvl-media.com/lodging/3000000/2240000/2233300/2233282/b4be2a9c.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575"
+      },
+      {
+        "file": "17_20",
+        "source": "https://sterling.hotels-munnar.com/data/Pics/OriginalPhoto/1225/122554/122554846/sterling-munnar-munnar-pic-53.JPEG"
+      }
+    ],
+    "website": "https://www.sterlingholidays.com/resorts-hotels/munnar"
+  }
+]

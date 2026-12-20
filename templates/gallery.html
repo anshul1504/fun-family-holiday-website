@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="wrap block hotelhead"><div class="eyebrow">TRAVEL INSPIRATION</div><h1>Photo gallery</h1>
+<div class="tabs"><button data-filter="all" aria-pressed="true">All photos</button><button data-filter="Domestic">Domestic</button><button data-filter="International">International</button><button data-filter="hotel">Hotels</button></div>
+<div class="mosaic">
+{% for t in tours %}<button data-group="{{ t.category }}" data-picture="{{ t.name }}" data-url="/tours/{{ t.slug }}/"><img src="/static/{{ t.destination.photo }}" loading="lazy" alt="{{ t.destination.place }}"><span>{{ t.destination.place }}</span></button>{% endfor %}
+{% for h in stays %}{% for photo in h.photos %}<button data-group="hotel" data-picture="{{ h.name }} · {{ h.city }}" data-url="/hotels/{{ h.slug }}/"><img src="/static/hotels/{{ photo.file }}.webp" loading="lazy" alt="{{ h.name }}"><span>{{ h.name }}</span></button>{% endfor %}{% endfor %}
+</div></section>{% include 'viewer.html' %}<script defer src="/static/gallery.js"></script>{% endblock %}

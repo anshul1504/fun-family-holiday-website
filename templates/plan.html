@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if tour %}{% include 'trip_detail.html' %}{% else %}
+<div class="wrap intro"><div class="eyebrow">CONTACT US</div><h1>Plan a family holiday</h1></div><div class="wrap split"><section>
+<img class="scene" src="/static/family.webp" alt="A family walking along a tropical beach">
+<h2>What to share</h2>
+<p>Include your starting city, destination ideas, children’s ages and approximate budget. Let us know about slower travel days, accessible rooms or dietary preferences.</p>
+<h2>What happens next?</h2>
+<p>Your request is saved for our team to review. We’ll use your phone number to discuss the route and dates before preparing a quote. Sending an enquiry does not reserve a room or take payment.</p>
+{% endif %}
+<a class="more" href="/faq/">Read travel FAQs ↗</a></section>
+<aside><form method="post" action="#request" id="request" class="panel">{% csrf_token %}
+{% if tour %}<div class="panel-top"><small>Family holiday package</small><strong>{{ tour.nights|add:1 }} days · {{ tour.nights }} nights</strong><span>Personalised quote · no payment now</span></div>{% endif %}
+<h3>Request a quote</h3><p>{% if tour %}{{ tour.name }} · {{ tour.nights }} nights{% else %}Tell us about your trip.{% endif %}</p>
+{% for message in messages %}<div role="status" class="alert alert-success">{{ message }}</div>{% endfor %}
+{{ form.as_p }}<button class="action">Send enquiry <i class="bi bi-arrow-right"></i></button>
+<small>We’ll use these details to discuss your holiday.</small>
+<div class="or-line"><span>or</span></div><a class="wa-cta" href="{{ wa_url }}?text={% if tour %}{{ 'Hi! I am interested in the '|add:tour.name|add:' package.'|urlencode }}{% else %}Hi%21%20I%20would%20like%20a%20quote.{% endif %}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg> Chat on WhatsApp</a></form></aside></div>
+<a class="action mobilequote" href="#request">Request a quote ↗</a>
+{% endblock %}
+

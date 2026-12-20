@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="en"><head>
+<link rel="icon" href="/static/brand-light.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>{% if meta_title %}{{ meta_title }}{% else %}{% if tour %}{{ tour }} · {% elif info %}{{ info }} · {% elif not home %}Holiday planner · {% endif %}Fun Family Holidays{% endif %}</title>
+<meta name="description" content="{% if meta_desc %}{{ meta_desc }}{% elif tour %}{{ tour.name }}: {{ tour.nights|add:1 }}-day family holiday itinerary with hotels, sightseeing and transfers. Request a personalised quote from Fun Family Holidays.{% else %}Browse family holidays in India and abroad, compare day-by-day itineraries and request a personalised travel quote.{% endif %}">
+<link rel="canonical" href="{{ site_url }}{% if canonical %}{{ canonical }}{% else %}{{ request.path }}{% endif %}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fun Family Holidays"><meta property="og:title" content="{% if meta_title %}{{ meta_title }}{% else %}Fun Family Holidays{% endif %}">{% if meta_image %}<meta property="og:image" content="{{ site_url }}/static/{{ meta_image }}">{% endif %}
+{% block head %}{% endblock %}
+<link rel="stylesheet" href="/static/bootstrap.min.css"><link rel="stylesheet" href="/static/icons.css">
+<link rel="stylesheet" href="/static/site.css?v=8">
+<script defer src="/static/bootstrap.js"></script><script defer src="/static/site.js?v=9"></script>
+<link rel="stylesheet" href="/static/stays.css?v=6">
+<script defer src="/static/stays.js?v=3"></script>{% if tour %}<link rel="stylesheet" href="/static/itinerary.css?v=2"><script defer src="/static/itinerary.js"></script>{% endif %}<link rel="stylesheet" href="/static/navigation.css"><script defer src="/static/navigation.js?v=2"></script><link rel="stylesheet" href="/static/refresh.css"><link rel="stylesheet" href="/static/floating.css"><link rel="stylesheet" href="/static/pages.css">{% if tour or stay %}<link rel="stylesheet" href="/static/tour.css">{% endif %}</head><body id="top">
+{% include 'navigation.html' %}
+<main>{% include 'breadcrumbs.html' %}{% block content %}{% endblock %}</main>
+{% include 'footer.html' %}</body></html>

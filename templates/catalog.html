@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if home %}
+{% include 'slider.html' %}
+<div class="trip-shortcuts" aria-label="Browse trips">
+<a href="/tours/?category=Domestic"><i class="bi bi-map" aria-hidden="true"></i>Domestic</a>
+<a href="/tours/?category=International"><i class="bi bi-globe2" aria-hidden="true"></i>International</a>
+</div>
+{% else %}
+<section class="wrap intro"><div class="eyebrow">HOLIDAY COLLECTION</div>
+<h1>{% if category == 'Domestic' %}Domestic trips{% elif category == 'International' %}International trips{% else %}All holiday packages{% endif %}</h1></section>
+{% endif %}
+<form id="search" action="/tours/" class="finder wrap {% if home %}floatbox{% endif %}">
+<label><i class="bi bi-geo-alt"></i><span>Destination<input name="q" value="{{ q }}" placeholder="Where to?" maxlength="100" list="places"></span></label>
+<datalist id="places">{% for t in places %}<option value="{{ t.place }}">{% endfor %}</datalist>
+<label><i class="bi bi-globe2"></i><span>Trip type<select name="category"><option value="">All holidays</option><option value="Domestic" {% if category == 'Domestic' %}selected{% endif %}>Domestic</option><option {% if category == 'International' %}selected{% endif %}>International</option></select></span></label>
+<label><i class="bi bi-calendar4-week"></i><span>Duration<select name="duration"><option value="">Any duration</option><option value="short" {% if duration == 'short' %}selected{% endif %}>Up to 4 nights</option><option value="medium" {% if duration == 'medium' %}selected{% endif %}>5–6 nights</option><option value="long" {% if duration == 'long' %}selected{% endif %}>7+ nights</option></select></span></label>
+<button class="action" name="style" value="{{ style }}"><i class="bi bi-search"></i> Search</button>
+{% if home %}<button type="button" class="expand" aria-controls="enquire" aria-expanded="false"><i class="bi bi-sliders"></i> Enquire now</button>{% endif %}</form>
+{% if home %}<div id="enquire" class="wrap" {% if not enquiry_form.errors and not messages %}hidden{% endif %}>
+{% for message in messages %}<div role="status" class="alert alert-success">{{ message }}</div>{% endfor %}
+<form method="post" action="/#enquire" class="quick">{% csrf_token %}
+<div class="heading"><h3>Tell us about your trip</h3><a class="more" href="/hotels/">Hotel only? Enquire here ↗</a></div>
+<div class="fields">{{ enquiry_form.as_p }}</div>
+<button class="action">Send enquiry ↗</button></form></div>{% endif %}
+{% if not home %}<div class="wrap styles" role="group" aria-label="Holiday styles">
+{% if not home %}<button form="search" name="style" value="" aria-pressed="{% if not style %}true{% else %}false{% endif %}">All styles</button>{% endif %}
+{% for key,option in styles.items %}<button form="search" name="style" value="{{ key }}" aria-pressed="{% if style == key %}true{% else %}false{% endif %}"><i class="bi bi-{{ option.1 }}"></i>{{ option.0 }}</button>{% endfor %}
+</div>{% endif %}
+{% if home %}
+<section class="wrap block destinations">
+<div class="heading"><div><div class="eyebrow">EXPLORE THE WORLD</div><h2>Popular destinations</h2></div>
+<div class="arrows"><button aria-label="Previous destinations" data-step="-1"><i class="bi bi-arrow-left"></i></button><button aria-label="Next destinations" data-step="1"><i class="bi bi-arrow-right"></i></button></div></div>
+<div class="rail">{% for t in popular %}<a class="tile" href="/tours/{{ t.slug }}/"><img src="/static/{{ t.destination.photo }}" alt="{{ t.destination.place }}"><span>{{ t.destination.place }}<small>{{ t.nights }} nights · {{ t.nights|add:1 }} days</small></span></a>{% endfor %}</div>
+</section>{% endif %}
+<section class="wrap block {% if home %}favourites{% endif %}"><div class="heading">
+<div>{% if home %}<div class="eyebrow">OUR PICKS</div><h2>Family favourites</h2>{% else %}<h2>{{ tours|length }} package{{ tours|length|pluralize }}</h2>{% endif %}</div>
+<a class="more" href="/tours/{% if home %}?category=Domestic{% endif %}">{% if home %}<span id="trip-label">View domestic trips</span> <i class="bi bi-arrow-right"></i>{% else %}Clear filters ×{% endif %}</a></div>
+{% if home %}<div class="switcher"><button data-trips="Domestic" aria-pressed="true">Domestic</button><button data-trips="International" aria-pressed="false">International</button></div>{% endif %}
+<div class="grid">{% for t in tours %}
+{% if not home and not category %}{% ifchanged t.category %}<h3 style="grid-column:1/-1">{{ t.category }} trips</h3>{% endifchanged %}{% endif %}
+<article class="trip" data-kind="{{ t.category }}"><a class="cover" href="/tours/{{ t.slug }}/" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/static/{{ t.destination.photo }}" alt="{{ t.destination.place }}"><small class="kind">{{ t.category }}</small><small class="days"><i class="bi bi-clock"></i> {{ t.nights|add:1 }}D / {{ t.nights }}N</small></a>
+<div class="copy"><div class="meta"><i class="bi bi-geo-alt-fill"></i> {{ t.destination.place }}</div>
+<h3><a href="/tours/{{ t.slug }}/">{{ t.name }}</a></h3>
+<div class="stops">{% for st in t.stops_unique|slice:":4" %}<span>{{ st }}</span>{% endfor %}</div>
+<p>{{ t.destination.intro|truncatewords:18 }}</p>
+<ul class="inc"><li><i class="bi bi-building"></i> Hotels</li><li><i class="bi bi-car-front"></i> Transfers</li><li><i class="bi bi-camera"></i> Sightseeing</li></ul>
+<div class="card-cta"><a class="view" href="/tours/{{ t.slug }}/">View itinerary <i class="bi bi-arrow-right"></i></a><a class="quote" href="/tours/{{ t.slug }}/#request">Get quote</a></div></div></article>
+{% empty %}<p>No exact matches. Try another city or request a custom itinerary below.</p>{% endfor %}</div>
+</section>
+{% if home %}{% include 'home_more.html' %}{% endif %}
+{% if not home %}{% include 'banner.html' %}{% endif %}
+{% endblock %}

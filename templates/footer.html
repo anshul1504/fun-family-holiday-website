@@ -1,0 +1,10 @@
+<footer class="end">
+<div class="wrap rowfoot">
+<div class="signoff"><a href="/"><img width="142" src="/static/dark.png" alt="FunFamily Holidays"></a><p>11+ years of planning holidays for over 7,000 happy clients.</p></div>
+<div><strong>Explore</strong><a href="/tours/?category=Domestic">Domestic trips</a><a href="/tours/?category=International">International trips</a><a href="/tours/">All packages</a><a href="/hotels/">Hotels & resorts</a><a href="/gallery/">Photo gallery</a></div>
+<div><strong>Travel styles</strong><a href="/tours/?style=beach">Beach escapes</a><a href="/tours/?style=mountains">Mountains</a><a href="/tours/?style=heritage">Heritage trips</a><a href="/tours/?style=city">City breaks</a><a href="/tours/?style=wildlife">Nature & wildlife</a></div>
+<div><strong>Company</strong><a href="/about/">About us</a><a href="/blog/">Travel blog</a><a href="/contact/">Contact us</a><a href="/feedback/">Share feedback</a><a href="/faq/">Travel FAQs</a><a href="/payment-policy/">Payment policy</a></div>
+<div class="foot-contact"><strong>Contact</strong><a href="tel:{{ phone_tel }}"><i class="bi bi-telephone"></i> {{ phone }}</a><a href="mailto:{{ emails.info }}"><i class="bi bi-envelope"></i> {{ emails.info }}</a><a href="mailto:{{ emails.sales }}"><i class="bi bi-envelope"></i> {{ emails.sales }}</a>{% if address %}<a href="/contact/#map"><i class="bi bi-geo-alt"></i> {{ address }}</a>{% endif %}</div>
+</div>
+<div class="wrap legal"><span>© {% now 'Y' %} FunFamily Holidays</span><span>Design and Developed by <a href="https://thewebfix.in/" target="_blank" rel="noopener noreferrer"><strong>The Webfix</strong></a></span></div></footer>
+{% include 'floating.html' %}

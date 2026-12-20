@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Fun Family Holidays","url":"{{ site_url }}","telephone":"{{ phone }}","email":"{{ emails.info }}"{% if address %},"address":"{{ address|escapejs }}"{% endif %}}</script>{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><div class="eyebrow">CONTACT US</div><h1>Let’s plan your <em>family holiday</em></h1><p>Call, WhatsApp or write to us. We usually reply the same day during working hours.</p></div></section>
+<section class="wrap contact-cards">
+<a href="tel:{{ phone_tel }}"><i class="bi bi-telephone"></i><b>Call us</b><span>{{ phone }}</span></a>
+<a href="{{ wa_url }}?text=Hi%21%20I%20would%20like%20to%20plan%20a%20holiday." target="_blank" rel="noopener noreferrer"><svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor"><use href="#wa"/></svg><b>WhatsApp</b><span>Chat with our team</span></a>
+<a href="mailto:{{ emails.sales }}"><i class="bi bi-envelope"></i><b>Sales</b><span>{{ emails.sales }}</span></a>
+<a href="mailto:{{ emails.info }}"><i class="bi bi-info-circle"></i><b>General enquiries</b><span>{{ emails.info }}</span></a>
+</section>
+<div class="wrap contact-split">
+<section id="form" class="cform"><div class="eyebrow">SEND A MESSAGE</div><h2>We would love to hear from you</h2><p class="muted">Share your destination, dates and number of travellers. We usually reply the same day during working hours.</p>{% for m in messages %}<div role="status" class="alert alert-success">{{ m }}</div>{% endfor %}
+<form method="post" action="#form" class="panel contact-form">{% csrf_token %}{{ form.as_p }}<button class="action">Send message <i class="bi bi-arrow-right"></i></button><small>We will use these details only to reply to your enquiry.</small></form></section>
+<aside class="office"><div class="office-card"><div class="eyebrow">VISIT OUR OFFICE</div><h3>Fun Family Holidays</h3>
+{% if address %}<p class="addr"><i class="bi bi-geo-alt-fill"></i><span>{{ address }}</span></p>{% endif %}
+<div class="g-score inline"><b>{{ google_rating }}</b><span class="stars">★★★★★</span><small>{{ google_count }} Google reviews</small></div>
+<div class="office-btns"><a class="action" href="https://www.google.com/maps/dir/?api=1&destination={{ address|urlencode }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-sign-turn-right"></i> Get directions</a><a class="ghost" href="{{ google_url }}" target="_blank" rel="noopener noreferrer">Google profile</a></div></div>
+<ul class="contact-list"><li><i class="bi bi-telephone"></i><div><b>Phone &amp; WhatsApp</b><a href="tel:{{ phone_tel }}">{{ phone }}</a></div></li><li><i class="bi bi-envelope"></i><div><b>Sales &amp; bookings</b><a href="mailto:{{ emails.sales }}">{{ emails.sales }}</a></div></li><li><i class="bi bi-envelope"></i><div><b>Customer support</b><a href="mailto:{{ emails.contact }}">{{ emails.contact }}</a></div></li><li><i class="bi bi-envelope"></i><div><b>General enquiries</b><a href="mailto:{{ emails.info }}">{{ emails.info }}</a></div></li></ul></aside>
+</div>
+<section class="wrap map-block" id="map"><div class="map"><iframe title="Fun Family Holidays office location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ address|urlencode }}&output=embed"></iframe></div></section>
+{% include 'reviews.html' %}
+{% endblock %}
