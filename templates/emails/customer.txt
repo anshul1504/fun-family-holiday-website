@@ -1,0 +1,9 @@
+Thank you, {{ enquiry.name }}!
+
+We have received your enquiry{% if enquiry.tour %} for {{ enquiry.tour.name }}{% elif enquiry.hotel %} for {{ enquiry.hotel }}{% endif %}. Our team will contact you on {{ enquiry.phone }} shortly. This is not a booking and no payment is needed.
+{% for label,value in rows %}
+{{ label }}: {{ value }}{% endfor %}
+
+WhatsApp: {{ wa_url }}
+{{ phone }} · {{ emails.sales }}
+{{ site_url }}

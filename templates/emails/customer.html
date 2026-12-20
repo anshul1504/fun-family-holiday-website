@@ -1,0 +1,11 @@
+{% extends 'emails/base.html' %}{% block body %}
+<tr><td style="padding:34px 32px 8px"><h1 style="margin:0 0 10px;font-size:26px;color:#102f3c">Thank you, {{ enquiry.name|truncatewords:1 }}!</h1>
+<p style="margin:0;font-size:15px;line-height:1.7;color:#4a6070">We have received your enquiry{% if enquiry.tour %} for <b>{{ enquiry.tour.name }}</b>{% elif enquiry.hotel %} for <b>{{ enquiry.hotel }}</b>{% endif %}. Our team will call or message you on <b>{{ enquiry.phone }}</b> shortly to plan the details. This is not a booking yet and no payment is needed.</p></td></tr>
+<tr><td style="padding:18px 32px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f9fb;border:1px solid #dcebf1;border-radius:14px">
+<tr><td colspan="2" style="padding:14px 18px 6px;font-size:12px;letter-spacing:1.5px;font-weight:700;color:#006e93">YOUR ENQUIRY</td></tr>
+{% for label,value in rows %}<tr><td style="padding:6px 18px;font-size:13px;color:#6a7d89;width:38%">{{ label }}</td><td style="padding:6px 18px;font-size:14px;color:#102f3c;font-weight:600">{{ value }}</td></tr>{% endfor %}
+<tr><td colspan="2" style="padding-bottom:10px"></td></tr></table></td></tr>
+<tr><td style="padding:22px 32px 30px"><p style="margin:0 0 16px;font-size:14px;color:#4a6070">Want a faster reply? Message us on WhatsApp.</p>
+<a href="{{ wa_url }}?text=Hi%21%20I%20just%20sent%20an%20enquiry%20on%20your%20website." style="display:inline-block;background:#25d366;color:#ffffff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:30px;font-size:14px">Chat on WhatsApp</a>
+<a href="{{ site_url }}/tours/" style="display:inline-block;margin-left:8px;border:1.5px solid #006e93;color:#006e93;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:30px;font-size:14px">Browse holidays</a></td></tr>
+{% endblock %}

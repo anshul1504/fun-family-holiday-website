@@ -39,6 +39,7 @@ class Enquiry(models.Model):
     tour = models.ForeignKey(Tour, null=True, blank=True, on_delete=models.PROTECT)
     name = models.CharField(max_length=100)
     phone = models.CharField(max_length=20)
+    email = models.EmailField(blank=True)
     departure = models.DateField(null=True, blank=True)
     travellers = models.PositiveSmallIntegerField(default=2)
     message = models.TextField(blank=True,max_length=1500)

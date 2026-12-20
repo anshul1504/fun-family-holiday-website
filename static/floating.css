@@ -34,3 +34,13 @@
 .trip .card-cta .view{background:var(--sea);color:#fff;display:flex;gap:8px;align-items:center;justify-content:center}.trip .card-cta .view:hover{background:#005a79}
 .trip .card-cta .quote{border:1.5px solid var(--orange);color:#9a5410}.trip .card-cta .quote:hover{background:var(--orange);color:#1c1c1c}
 .trip .copy strong{display:none}
+/* footer spacing */
+footer.end{padding:68px 0 28px}
+.end .rowfoot{gap:40px 36px;padding-bottom:6px}
+.end .rowfoot strong{display:block;font-size:15px;margin-bottom:18px;letter-spacing:.2px}
+.end .rowfoot a{margin-top:0;margin-bottom:12px;line-height:1.5}
+.end .rowfoot .signoff p{line-height:1.7;margin-top:16px;max-width:30ch;color:#c4d6db}
+.end .foot-contact a{display:flex;gap:10px;align-items:flex-start}.end .foot-contact i{margin:3px 0 0;flex:none}
+.end .legal{margin-top:44px;padding-top:24px;gap:12px 24px}
+.end .legal span:last-child{margin-right:80px}
+@media(max-width:650px){footer.end{padding:48px 0 24px}.end .rowfoot{gap:32px 20px}.end .legal span:last-child{margin-right:0;margin-left:0;text-align:left}.end .legal{padding-bottom:70px}}

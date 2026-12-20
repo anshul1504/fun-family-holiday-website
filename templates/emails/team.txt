@@ -1,0 +1,7 @@
+New enquiry: {{ source }}
+{% for label,value in rows %}
+{{ label }}: {{ value }}{% endfor %}
+
+{{ enquiry.message }}
+
+Admin: {{ site_url }}/admin/trips/enquiry/{{ enquiry.pk }}/change/

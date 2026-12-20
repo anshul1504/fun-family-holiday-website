@@ -8,12 +8,13 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404, render, redirect
 from django.utils.timezone import localdate
 from .models import Tour, Enquiry, PLACES
+from . import mailer
 
 class RequestForm(forms.ModelForm):
     class Meta:
         model = Enquiry
-        fields = ['name','phone','departure','travellers','message']
-        labels = {'departure':'Preferred departure (optional)', 'message':'Travel plans (optional)', 'phone':'Phone / WhatsApp'}
+        fields = ['name','phone','email','departure','travellers','message']
+        labels = {'email':'Email (for your confirmation)','departure':'Preferred departure (optional)', 'message':'Travel plans (optional)', 'phone':'Phone / WhatsApp'}
         widgets = {'departure':forms.DateInput(attrs={'type':'date'}),
                    'message':forms.Textarea(attrs={'rows':3,'placeholder':'Starting city, ages of children, budget or special requests'}),
                    'phone':forms.TextInput(attrs={'type':'tel'})}
@@ -45,7 +46,7 @@ class HomeRequestForm(RequestForm):
     trip_type = forms.ChoiceField(required=False,choices=[('','Any'),('Domestic','Domestic'),('International','International')])
     length = forms.ChoiceField(required=False,label='Duration',choices=[
         ('','Flexible'),('short','Up to 4 nights'),('medium','5-6 nights'),('long','7+ nights')])
-    field_order = ['destination','origin','trip_type','length','departure','travellers','budget','name','phone','message']
+    field_order = ['destination','origin','trip_type','length','departure','travellers','budget','name','phone','email','message']
 
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
@@ -78,8 +79,8 @@ class HotelForm(RequestForm):
     checkout=forms.DateField(label='Check-out',widget=forms.DateInput(attrs={'type':'date'}))
 
     class Meta(RequestForm.Meta):
-        fields=['hotel','city','departure','checkout','travellers','name','phone','message']
-        labels={'city':'City or destination (optional)','travellers':'Total guests (pax)','name':'Your name','phone':'Phone / WhatsApp','message':'Special requests (optional)'}
+        fields=['hotel','city','departure','checkout','travellers','name','phone','email','message']
+        labels={'email':'Email (for your confirmation)','city':'City or destination (optional)','travellers':'Total guests (pax)','name':'Your name','phone':'Phone / WhatsApp','message':'Special requests (optional)'}
         widgets={'phone':forms.TextInput(attrs={'type':'tel'}),'message':forms.Textarea(attrs={'rows':2,'placeholder':'Room count, ages of children or meal preferences'})}
 
     def clean(self):
@@ -103,6 +104,7 @@ def hotels(request,slug=None):
     form=HotelForm(request.POST if request.method=='POST' else None,initial={'hotel':stay['name'] if stay else request.GET.get('hotel','')[:160],'city':stay['city'] if stay else ''})
     if request.method=='POST' and form.is_valid():
         enquiry=form.save()
+        mailer.notify(enquiry,f'Hotel enquiry: {enquiry.hotel}')
         messages.success(request,f'Your enquiry for {enquiry.hotel} has been saved. Room availability and rates are pending confirmation.')
         return redirect(request.path+'#request')
     similar=sorted([x for x in STAYS if stay and x is not stay],key=lambda x:x['city']!=stay['city'])[:3] if stay else []
@@ -121,7 +123,7 @@ def catalog(request,home=False):
     if home:
         enquiry_form=HomeRequestForm(request.POST if request.method=='POST' else None)
         if request.method=='POST' and enquiry_form.is_valid():
-            enquiry_form.save()
+            mailer.notify(enquiry_form.save(),'Quick trip enquiry')
             messages.success(request,'Thank you! Your enquiry is saved for our team to review. No booking has been made.')
             return redirect('/#enquire')
     tours=Tour.objects.all()
@@ -175,6 +177,7 @@ def plan(request,slug=None):
         enquiry=form.save(commit=False)
         enquiry.tour=tour
         enquiry.save()
+        mailer.notify(enquiry,'Package enquiry'+(f': {tour.name}' if tour else ''))
         messages.success(request,'Thank you! Your enquiry has been saved. Your trip is not yet booked.')
         return redirect(request.path+'#request')
     stops=[]
@@ -233,23 +236,22 @@ def blog_post(request, slug):
     return render(request, 'blog_post.html', dict(info=post['place'], post=post, related=related, meta_title=post['title'] + ' | Fun Family Holidays', meta_desc=post['desc'], meta_image=post['image'], canonical=f"/blog/{slug}/"))
 
 class ContactForm(RequestForm):
-    email = forms.EmailField(label='Email')
     subject = forms.ChoiceField(label='I am looking for', choices=[('Holiday package','Holiday package'),('Hotel booking','Hotel booking'),('Existing booking','Help with an existing booking'),('Other','Something else')])
     class Meta(RequestForm.Meta):
-        fields = ['name','phone','message']
-        labels = {'message':'Your message', 'phone':'Phone / WhatsApp'}
+        fields = ['name','phone','email','message']
+        labels = {'message':'Your message', 'phone':'Phone / WhatsApp', 'email':'Email'}
         widgets = {'message':forms.Textarea(attrs={'rows':4,'placeholder':'Tell us your destination, dates and number of travellers'}),'phone':forms.TextInput(attrs={'type':'tel'})}
     field_order = ['name','phone','email','subject','message']
     def save(self, commit=True):
         e = super().save(commit=False)
-        e.message = f"Contact form | {self.cleaned_data['subject']}\nEmail: {self.cleaned_data['email']}\n{self.cleaned_data['message']}"
+        e.message = f"Contact form | {self.cleaned_data['subject']}\n{self.cleaned_data['message']}"
         if commit: e.save()
         return e
 
 def contact(request):
     form = ContactForm(request.POST if request.method == 'POST' else None)
     if request.method == 'POST' and form.is_valid():
-        form.save()
+        mailer.notify(form.save(), 'Contact form', team='contact')
         messages.success(request, 'Thank you! Your message has been saved and our team will contact you soon.')
         return redirect('/contact/#form')
     return render(request, 'contact.html', dict(info='Contact us', form=form, meta_title='Contact Fun Family Holidays | Phone, WhatsApp, Email & Location', meta_desc='Call, WhatsApp or email Fun Family Holidays for family holiday packages and hotel bookings. Find our contact details and location map.'))
@@ -283,7 +285,7 @@ class FeedbackForm(forms.ModelForm):
 def feedback(request):
     form = FeedbackForm(request.POST if request.method == 'POST' else None)
     if request.method == 'POST' and form.is_valid():
-        form.save()
+        mailer.notify_feedback(form.save())
         messages.success(request, 'Thank you for your feedback! It will appear on our website after our team reviews it.')
         return redirect('/feedback/#form')
     return render(request, 'feedback.html', dict(info='Share your feedback', form=form, meta_title='Share your feedback | Fun Family Holidays', meta_desc='Travelled with Fun Family Holidays? Share your experience and help other families plan.'))

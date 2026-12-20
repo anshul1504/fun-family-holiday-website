@@ -151,3 +151,18 @@ if PRODUCTION:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SESSION_COOKIE_SECURE = False
     DATABASES['default']['NAME'] = Path.home() / 'ffh_db.sqlite3'
+
+# ---- email ----
+DEFAULT_FROM_EMAIL = 'Fun Family Holidays <sales@funfamilyholidays.in>'
+SERVER_EMAIL = 'sales@funfamilyholidays.in'
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+if PRODUCTION:
+    _mail = Path.home() / 'ffh_mail.txt'   # holds the mailbox password, kept out of git
+    if _mail.exists():
+        EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+        EMAIL_HOST = 'mail.funfamilyholidays.in'
+        EMAIL_PORT = 465
+        EMAIL_USE_SSL = True
+        EMAIL_HOST_USER = 'sales@funfamilyholidays.in'
+        EMAIL_HOST_PASSWORD = _mail.read_text().strip()
+        EMAIL_TIMEOUT = 20
