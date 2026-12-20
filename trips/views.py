@@ -113,13 +113,9 @@ def hotels(request,slug=None):
     similar=sorted([x for x in STAYS if stay and x is not stay],key=lambda x:x['city']!=stay['city'])[:3] if stay else []
     return render(request,'hotels.html',dict(similar=similar,hotels=sorted({x['brand'] for x in STAYS}),stays=STAYS,stay=stay,form=form,info=stay['name'] if stay else 'Hotels & resorts'))
 
-STYLES = {
-    'beach': ('Beach escapes','water','serene-bali kandooma-maldives goa-beach-break andaman-islands krabi-phuket pattaya-bangkok phu-quoc-island mauritius-beach-escape vietnam-coast philippines-island-hopping puri-by-the-sea scenic-sri-lanka'),
-    'mountains': ('Mountains','snow','winter-in-spiti shimla-manali kashmir-valley sikkim-darjeeling gems-of-nepal almaty-getaway georgia-from-tbilisi'),
-    'city': ('City breaks','buildings','singapore-skyline dubai-marina-downtown dubai-abu-dhabi hong-kong-macau discover-baku japan-by-rail pattaya-bangkok'),
-    'heritage': ('Heritage trips','bank','royal-rajasthan ayodhya-varanasi gujarat-heritage-gir puri-by-the-sea japan-by-rail scenic-sri-lanka georgia-from-tbilisi'),
-    'wildlife': ('Nature & wildlife','tree','gujarat-heritage-gir kerala-hills-backwaters phu-quoc-island goa-beach-break philippines-island-hopping almaty-getaway'),
-}
+def get_styles():
+    from .models import TravelStyle
+    return {x.key: (x.name, x.icon, x) for x in TravelStyle.objects.filter(active=True)}
 
 def catalog(request,home=False):
     enquiry_form=None
@@ -131,8 +127,9 @@ def catalog(request,home=False):
             return redirect('/#enquire')
     tours=Tour.live.all()
     style=request.GET.get('style','')
+    STYLES=get_styles()
     if style in STYLES:
-        tours=tours.filter(slug__in=STYLES[style][2].split())
+        tours=tours.filter(styles__key=style).distinct()
     else:
         style=''
     q=request.GET.get('q','').strip()[:100]
@@ -200,7 +197,8 @@ def plan(request,slug=None):
     return render(request,'plan.html',dict(tour=tour,form=form,stops=stops,facts=facts,itinerary=itinerary))
 
 def info(request, title):
-    return render(request, 'info.html', {'faqs':FAQ.objects.filter(active=True,show_on_faq_page=True),'stays':get_stays(),'meta_title':('About Fun Family Holidays | 11+ Years Planning Family Trips' if title=='About us' else None),'info':title,'tours':Tour.live.all()})
+    from .models import AboutPage
+    return render(request, 'info.html', {'about':AboutPage.load(),'faqs':FAQ.objects.filter(active=True,show_on_faq_page=True),'stays':get_stays(),'meta_title':(AboutPage.load().seo_title if title=='About us' else None),'info':title,'tours':Tour.live.all()})
 
 
 def search_options(request):
@@ -267,6 +265,8 @@ def robots(request):
 def sitemap(request):
     base = dj_settings.SITE_URL
     paths = ['/', '/tours/', '/hotels/', '/gallery/', '/blog/', '/about/', '/contact/', '/faq/', '/payment-policy/', '/plan/']
+    from .models import CustomPage
+    paths += [f'/p/{x.slug}/' for x in CustomPage.objects.filter(published=True)]
     paths += [f'/tours/{t.slug}/' for t in Tour.live.all()] + [f"/hotels/{h['slug']}/" for h in get_stays()] + [f"/blog/{p['slug']}/" for p in blogmod.posts()]
     xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{base}{p}</loc></url>' for p in paths) + '</urlset>'
     return HttpResponse(xml, content_type='application/xml')
@@ -294,3 +294,9 @@ def feedback(request):
         messages.success(request, 'Thank you for your feedback! It will appear on our website after our team reviews it.')
         return redirect('/feedback/#form')
     return render(request, 'feedback.html', dict(info='Share your feedback', form=form, meta_title='Share your feedback | Fun Family Holidays', meta_desc='Travelled with Fun Family Holidays? Share your experience and help other families plan.'))
+
+
+def custom_page(request, slug):
+    from .models import CustomPage
+    page = get_object_or_404(CustomPage, slug=slug, published=True)
+    return render(request, 'custom_page.html', dict(info=page.title, page=page, meta_title=f'{page.title} | Fun Family Holidays', meta_desc=page.meta_description))

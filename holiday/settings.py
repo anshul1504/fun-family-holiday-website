@@ -190,10 +190,10 @@ JAZZMIN_SETTINGS = {
     'usermenu_links': [{'name': 'Open website', 'url': '/', 'new_window': True, 'icon': 'fas fa-globe'}],
     'show_sidebar': True,
     'navigation_expanded': True,
-    'order_with_respect_to': ['trips.Enquiry', 'trips.Testimonial', 'trips.Tour', 'trips.Hotel', 'trips.HeroSlide', 'trips.BlogPost', 'trips.GalleryPhoto', 'trips.FAQ', 'trips.SiteSetting', 'auth'],
+    'order_with_respect_to': ['trips.Enquiry', 'trips.Testimonial', 'trips.Tour', 'trips.Hotel', 'trips.HeroSlide', 'trips.BlogPost', 'trips.GalleryPhoto', 'trips.FAQ', 'trips.TravelStyle', 'trips.AboutPage', 'trips.PaymentPolicy', 'trips.CustomPage', 'trips.SiteSetting', 'auth'],
     'icons': {
         'auth': 'fas fa-users-cog', 'auth.user': 'fas fa-user', 'auth.Group': 'fas fa-users',
-        'trips.Enquiry': 'fas fa-envelope-open-text', 'trips.Hotel': 'fas fa-hotel', 'trips.FAQ': 'fas fa-question-circle', 'trips.HeroSlide': 'fas fa-images', 'trips.BlogPost': 'fas fa-newspaper', 'trips.GalleryPhoto': 'fas fa-camera', 'trips.SiteSetting': 'fas fa-cogs', 'trips.Tour': 'fas fa-umbrella-beach', 'trips.Testimonial': 'fas fa-star',
+        'trips.Enquiry': 'fas fa-envelope-open-text', 'trips.Hotel': 'fas fa-hotel', 'trips.FAQ': 'fas fa-question-circle', 'trips.HeroSlide': 'fas fa-images', 'trips.BlogPost': 'fas fa-newspaper', 'trips.GalleryPhoto': 'fas fa-camera', 'trips.SiteSetting': 'fas fa-cogs', 'trips.TravelStyle': 'fas fa-tags', 'trips.AboutPage': 'fas fa-info-circle', 'trips.PaymentPolicy': 'fas fa-credit-card', 'trips.CustomPage': 'fas fa-file-alt', 'trips.TourDay': 'fas fa-route', 'trips.DestinationGuide': 'fas fa-map-marked-alt', 'trips.Tour': 'fas fa-umbrella-beach', 'trips.Testimonial': 'fas fa-star',
     },
     'default_icon_parents': 'fas fa-chevron-circle-right',
     'default_icon_children': 'fas fa-circle',

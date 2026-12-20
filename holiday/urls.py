@@ -11,6 +11,7 @@ urlpatterns = [
     path('blog/',views.blog_list),
     path('blog/<slug:slug>/',views.blog_post),
     path('contact/',views.contact),
+    path('p/<slug:slug>/',views.custom_page),
     path('feedback/',views.feedback),
     path('robots.txt',views.robots),
     path('sitemap.xml',views.sitemap),

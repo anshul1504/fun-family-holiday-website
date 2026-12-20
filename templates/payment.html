@@ -1,8 +1,5 @@
 <div class="policy">
-<h3>Flight bookings</h3><p>Full payment is required at the time of booking.</p>
-<h3>Land packages</h3>
-<div class="day payment-step"><strong>25%</strong>Advance payment at the time of blocking.</div>
-<div class="day payment-step"><strong>50%</strong>Payment required one month before arrival.</div>
-<div class="day payment-step"><strong>100%</strong>Full payment required 15 days before arrival.</div>
-</div>
-
+<h3>Flight bookings</h3><p>{{ policy.flight_text }}</p>
+<h3>{{ policy.land_heading }}</h3>
+{% for st in policy.steps.all %}<div class="day payment-step"><strong>{{ st.percent }}</strong>{{ st.text }}</div>
+{% endfor %}</div>

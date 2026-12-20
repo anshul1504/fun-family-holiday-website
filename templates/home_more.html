@@ -1,12 +1,8 @@
 <section class="discover-band"><div class="wrap">
 <div class="eyebrow">FIND YOUR HOLIDAY</div><h2>What’s your travel style?</h2>
 <div class="style-grid">
-<a href="/tours/?style=beach"><img loading="lazy" src="/static/places/u15.webp" alt="Maldives lagoon"><span>Beach escapes</span></a>
-<a href="/tours/?style=mountains"><img loading="lazy" src="/static/places/25.webp" alt="Snow-covered Himalayan peak"><span>Mountains</span></a>
-<a href="/tours/?style=heritage"><img loading="lazy" src="/static/places/u22.webp" alt="Traditional streets of Kyoto"><span>Heritage trips</span></a>
-<a href="/tours/?style=city"><img loading="lazy" src="/static/places/u0.webp" alt="Dubai skyline"><span>City breaks</span></a>
-<a href="/tours/?style=wildlife"><img loading="lazy" src="/static/experiences/17-1.webp" alt="Lion at Gir"><span>Nature & wildlife</span></a>
-</div></div></section>
+{% for st in travel_styles %}<a href="/tours/?style={{ st.key }}"><img loading="lazy" src="{{ st.photo }}" alt="{{ st.image_alt|default:st.name }}"><span>{{ st.name }}</span></a>
+{% endfor %}</div></div></section>
 <section class="wrap block stay-picks"><div class="heading"><div><div class="eyebrow">HOTELS & RESORTS</div><h2>Stays worth the journey</h2></div><a class="more" href="/hotels/">All hotels ↗</a></div>{% include 'staycards.html' %}</section>
 <section class="wrap block time-off"><div class="eyebrow">PLAN BY DURATION</div><h2>How long can you get away?</h2>
 <div class="lengths">

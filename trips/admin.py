@@ -1,17 +1,41 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import (Tour, Enquiry, Testimonial, TourDay, TourPhoto, SiteSetting, Hotel, HotelPhoto, FAQ, HeroSlide, BlogPost, GalleryPhoto, PLACES)
+from .models import (Tour, Enquiry, Testimonial, TourDay, TourPhoto, SiteSetting, Hotel, HotelPhoto, FAQ, HeroSlide, BlogPost, GalleryPhoto, PLACES, TourEvent, DestinationGuide, TravelStyle, AboutPage, AboutValue, AboutStep, PaymentPolicy, PaymentStep, CustomPage)
 
 
 class TourDayInline(admin.StackedInline):
     model = TourDay
     extra = 0
     classes = ('collapse',)
+    show_change_link = True
+
+
+class TourEventInline(admin.StackedInline):
+    model = TourEvent
+    extra = 0
+    fields = (('title', 'is_sightseeing', 'duration'), ('image', 'static_path'), 'story', 'details', 'points', 'included', 'excluded')
+
+
+@admin.register(TourDay)
+class TourDayAdmin(admin.ModelAdmin):
+    list_display = ('title', 'tour')
+    list_filter = ('tour',)
+    search_fields = ('title', 'tour__name')
+    inlines = (TourEventInline,)
+    fields = ('tour', 'title', 'description', 'meals', 'transfers')
+
+
+class GuideInline(admin.StackedInline):
+    model = DestinationGuide
+    extra = 0
+    max_num = 1
+    classes = ('collapse',)
 
 
 class TourPhotoInline(admin.TabularInline):
     model = TourPhoto
     extra = 0
+    fields = ('image', 'static_path', 'caption', 'source')
     classes = ('collapse',)
 
 
@@ -22,23 +46,12 @@ class TourAdmin(admin.ModelAdmin):
     search_fields = ('name', 'route', 'slug')
     prepopulated_fields = {'slug': ('name',)}
     list_editable = ('priority', 'active')
-    inlines = (TourDayInline, TourPhotoInline)
-    actions = ('copy_builtin_text',)
+    inlines = (TourDayInline, TourPhotoInline, GuideInline)
     fieldsets = (
         ('Package', {'fields': (('name', 'slug'), ('category', 'nights'), 'route', 'highlights', ('priority', 'active'))}),
         ('Content shown on the package page', {'description': 'Leave a field blank to keep the built-in text. Itinerary days below replace the built-in day plan when you add them.',
-                                               'fields': ('place', 'cover_image', 'intro', 'tip')}),
+                                               'fields': ('place', 'cover', 'cover_image', 'photo_source', 'intro', 'tip', 'hotels_text')}),
     )
-
-    @admin.action(description='Copy built-in overview and tip into editable fields')
-    def copy_builtin_text(self, request, queryset):
-        for t in queryset:
-            base = PLACES.get(t.slug)
-            if base:
-                t.intro = t.intro or base.get('intro', '')
-                t.tip = t.tip or base.get('tip', '')
-                t.place = t.place or base.get('place', '')
-                t.save()
 
 
 @admin.register(Enquiry)
@@ -102,7 +115,9 @@ admin.site.index_title = 'Dashboard'
 @admin.register(SiteSetting)
 class SiteSettingAdmin(admin.ModelAdmin):
     fieldsets = (
-        ('Contact', {'fields': ('phone', 'whatsapp', ('email_sales', 'email_contact', 'email_info'), 'address')}),
+        ('Contact', {'fields': ('phone', 'whatsapp', ('email_sales', 'email_contact', 'email_info'), 'address', 'business_hours')}),
+        ('Social media', {'fields': ('facebook', 'instagram', 'youtube', 'twitter', 'linkedin')}),
+        ('Branding & footer', {'fields': ('logo', 'footer_logo', 'footer_tagline')}),
         ('Google reviews', {'fields': ('google_url', ('google_rating', 'google_review_count'))}),
         ('Numbers shown on the website', {'fields': (('years', 'clients'),)}),
     )
@@ -161,3 +176,62 @@ class GalleryPhotoAdmin(admin.ModelAdmin):
     list_display = ('caption', 'category', 'link', 'order')
     list_filter = ('category',)
     list_editable = ('order',)
+
+
+@admin.register(TravelStyle)
+class TravelStyleAdmin(admin.ModelAdmin):
+    list_display = ('name', 'key', 'icon', 'order', 'active')
+    list_editable = ('order', 'active')
+    prepopulated_fields = {'key': ('name',)}
+    filter_horizontal = ('tours',)
+
+
+class AboutValueInline(admin.TabularInline):
+    model = AboutValue
+    extra = 0
+
+
+class AboutStepInline(admin.StackedInline):
+    model = AboutStep
+    extra = 0
+
+
+class SingletonAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return not self.model.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        from django.shortcuts import redirect
+        obj = self.model.objects.first() or self.model.objects.create()
+        return redirect(f'/admin/trips/{self.model._meta.model_name}/{obj.pk}/change/')
+
+
+@admin.register(AboutPage)
+class AboutPageAdmin(SingletonAdmin):
+    inlines = (AboutValueInline, AboutStepInline)
+    fieldsets = (
+        ('Search listing', {'fields': ('seo_title',)}),
+        ('Top section', {'fields': ('hero_eyebrow', ('hero_title', 'hero_highlight'), 'hero_text', ('photo_main', 'photo_two', 'photo_three'))}),
+        ('Our story', {'fields': ('story_eyebrow', ('story_title', 'story_highlight'), 'story_text')}),
+        ('Other headings', {'fields': ('values_title', ('steps_title', 'steps_highlight'), 'cta_title')}),
+    )
+
+
+class PaymentStepInline(admin.TabularInline):
+    model = PaymentStep
+    extra = 0
+
+
+@admin.register(PaymentPolicy)
+class PaymentPolicyAdmin(SingletonAdmin):
+    inlines = (PaymentStepInline,)
+
+
+@admin.register(CustomPage)
+class CustomPageAdmin(admin.ModelAdmin):
+    list_display = ('title', 'slug', 'show_in_footer', 'published', 'order')
+    list_editable = ('show_in_footer', 'published', 'order')
+    prepopulated_fields = {'slug': ('title',)}

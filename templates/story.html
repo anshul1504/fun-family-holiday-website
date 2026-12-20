@@ -1,22 +1,18 @@
+{% load ffh %}
 <section class="about-hero"><div class="wrap about-hero-grid">
-<div><div class="eyebrow">ABOUT FUN FAMILY HOLIDAYS</div><h1>Holidays planned around <em>your family</em></h1>
-<p>For over {{ years }} years we have helped families, couples and groups travel across India and abroad. We listen first, then plan the route, hotels and pace around the people in your group.</p>
+<div><div class="eyebrow">{{ about.hero_eyebrow }}</div><h1>{{ about.hero_title }} <em>{{ about.hero_highlight }}</em></h1>
+<p>{{ about.hero_text|safe_years:years }}</p>
 <div class="hero-btns"><a class="action" href="/plan/">Plan my trip <i class="bi bi-arrow-up-right"></i></a><a class="ghost" href="/contact/">Talk to our team</a></div></div>
-<div class="about-photos"><img src="/static/generations.webp" alt="Three generations enjoying a mountain walk" fetchpriority="high"><img src="/static/places/u16.webp" alt="Houseboat on the Kerala backwaters" loading="lazy"><img src="/static/places/u28.webp" alt="Hawa Mahal in Jaipur" loading="lazy"></div>
+<div class="about-photos"><img src="{% if about.photo_main %}{{ about.photo_main.url }}{% else %}/static/generations.webp{% endif %}" alt="Family holiday" fetchpriority="high"><img src="{% if about.photo_two %}{{ about.photo_two.url }}{% else %}/static/places/u16.webp{% endif %}" alt="Holiday destination" loading="lazy"><img src="{% if about.photo_three %}{{ about.photo_three.url }}{% else %}/static/places/u28.webp{% endif %}" alt="Holiday destination" loading="lazy"></div>
 </div></section>
 <section class="wrap about-stats"><div><strong>{{ years }}+</strong><span>Years in travel</span></div><div><strong>{{ clients }}+</strong><span>Happy clients</span></div><div><strong>{{ tour_count }}</strong><span>Holiday packages</span></div><div><strong>{{ hotel_count }}</strong><span>Hotels &amp; resorts</span></div></section>
-<section class="wrap about-story"><div><div class="eyebrow">OUR STORY</div><h2>Travel should feel easy for <em>everyone in the group</em></h2></div>
-<div><p>Some people want an early start in Jaipur’s old city. Others would happily spend an afternoon on a Kerala houseboat. A good family holiday leaves room for both.</p><p>We start by asking what a good day looks like for you, who is travelling and what you would like to spend. Then we shape an itinerary with realistic travel times, comfortable rooms and rest days where you need them.</p></div></section>
-<section class="about-values"><div class="wrap"><div class="eyebrow">WHY FAMILIES CHOOSE US</div><h2>What you can expect</h2>
+<section class="wrap about-story"><div><div class="eyebrow">{{ about.story_eyebrow }}</div><h2>{{ about.story_title }} <em>{{ about.story_highlight }}</em></h2></div>
+<div>{{ about.story_text|linebreaks }}</div></section>
+<section class="about-values"><div class="wrap"><div class="eyebrow">WHY FAMILIES CHOOSE US</div><h2>{{ about.values_title }}</h2>
 <div class="value-grid">
-<article><i class="bi bi-map"></i><h3>Personalised planning</h3><p>Tell us who is coming, where you would like to go and your budget. We suggest a route that fits, whether it is a trip for two or a group holiday.</p></article>
-<article><i class="bi bi-house-heart"></i><h3>Comfortable stays</h3><p>3-star and 4-star hotels, family rooms and fewer hotel changes for multigenerational trips.</p></article>
-<article><i class="bi bi-chat-heart"></i><h3>Clear communication</h3><p>We explain what your quote covers, payment dates and cancellation terms before you confirm anything.</p></article>
-<article><i class="bi bi-headset"></i><h3>Support when it matters</h3><p>Reach us by phone, WhatsApp or email before and during your holiday.</p></article>
-</div></div></section>
-<section class="wrap about-steps"><div class="eyebrow">HOW IT WORKS</div><h2>From an idea to a <em>holiday</em></h2>
-<ol><li><span>01</span><h3>Share your plans</h3><p>Start with dates, your departure city and a few ideas. It is fine if you are still choosing a destination.</p><a href="/tours/">Explore holidays ↗</a></li>
-<li><span>02</span><h3>Shape the itinerary</h3><p>Compare hotels and activities. Tell us where you would like more time or which stops to swap.</p><a href="/hotels/">Browse hotels ↗</a></li>
-<li><span>03</span><h3>Review your quote</h3><p>Go through inclusions and payment dates with us before you confirm your arrangements.</p><a href="/payment-policy/">Payment policy ↗</a></li></ol></section>
+{% for v in about.values.all %}<article><i class="bi bi-{{ v.icon }}"></i><h3>{{ v.title }}</h3><p>{{ v.text }}</p></article>
+{% endfor %}</div></div></section>
+<section class="wrap about-steps"><div class="eyebrow">HOW IT WORKS</div><h2>{{ about.steps_title }} <em>{{ about.steps_highlight }}</em></h2>
+<ol>{% for st in about.steps.all %}<li><span>{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ st.title }}</h3><p>{{ st.text }}</p>{% if st.link_url %}<a href="{{ st.link_url }}">{{ st.link_text }}</a>{% endif %}</li>{% endfor %}</ol></section>
 {% include 'reviews.html' %}
-<section class="wrap about-contact"><div><h2>Have a trip in mind?</h2><p>Call <a href="tel:{{ phone_tel }}">{{ phone }}</a> or write to <a href="mailto:{{ emails.sales }}">{{ emails.sales }}</a>.</p></div><div class="hero-btns"><a class="wa-cta" href="{{ wa_url }}?text=Hi%21%20I%20would%20like%20to%20plan%20a%20holiday." target="_blank" rel="noopener noreferrer">WhatsApp us</a><a class="action" href="/contact/">Contact us</a></div></section>
+<section class="wrap about-contact"><div><h2>{{ about.cta_title }}</h2><p>Call <a href="tel:{{ phone_tel }}">{{ phone }}</a> or write to <a href="mailto:{{ emails.sales }}">{{ emails.sales }}</a>.</p></div><div class="hero-btns"><a class="wa-cta" href="{{ wa_url }}?text=Hi%21%20I%20would%20like%20to%20plan%20a%20holiday." target="_blank" rel="noopener noreferrer">WhatsApp us</a><a class="action" href="/contact/">Contact us</a></div></section>

@@ -1,7 +1,7 @@
 {% load static %}
 <!doctype html>
 <html lang="en"><head>
-<link rel="icon" href="/static/brand-light.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{{ logo_url }}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>{% if meta_title %}{{ meta_title }}{% else %}{% if tour %}{{ tour }} · {% elif info %}{{ info }} · {% elif not home %}Holiday planner · {% endif %}Fun Family Holidays{% endif %}</title>
 <meta name="description" content="{% if meta_desc %}{{ meta_desc }}{% elif tour %}{{ tour.name }}: {{ tour.nights|add:1 }}-day family holiday itinerary with hotels, sightseeing and transfers. Request a personalised quote from Fun Family Holidays.{% else %}Browse family holidays in India and abroad, compare day-by-day itineraries and request a personalised travel quote.{% endif %}">
