@@ -44,3 +44,4 @@ footer.end{padding:68px 0 28px}
 .end .legal{margin-top:44px;padding-top:24px;gap:12px 24px}
 .end .legal span:last-child{margin-right:80px}
 @media(max-width:650px){footer.end{padding:48px 0 24px}.end .rowfoot{gap:32px 20px}.end .legal span:last-child{margin-right:0;margin-left:0;text-align:left}.end .legal{padding-bottom:70px}}
+@media(min-width:651px){.end .foot-contact{padding-right:70px}}
